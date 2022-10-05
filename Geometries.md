@@ -12,3 +12,8 @@ DEFINE FIELD location ON TABLE restaurant TYPE geometry(polygon, multipolygon);
 DEFINE FIELD location ON TABLE restaurant TYPE geometry(multipolygon, collection);
 -- Available types are ... feature, point, line, polygon, multipoint, multiline, multipolygon, collection
 ```
+### Query between two points
+```sql 
+LET $me = (-0.118092, 51.509865);
+SELECT * FROM restaurant WHERE geo::distance(location, $me) < 1000; -- location is less than 1km away
+```
