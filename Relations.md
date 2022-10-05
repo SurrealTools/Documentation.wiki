@@ -118,3 +118,14 @@ LET $login = ( CREATE login SET ts = time::now() );
 RELATE user:1->logged_in->$login;
 SELECT *, ->logged_in->login.ts FROM user:1;
 ```
+**Question:** The problem is that references will be ever increasing, so think of a transaction that has many different accounts.
+As transactions come in I want to link it to every account.But then I want to find every transaction for an account.
+That could be 100,000s not sure which is the more effecient way to handle
+
+**Answer:** You'd want to use the graph edges (RELATE) for this case.If you are traversing all 'in' edges to an account, then fetching these 'in' edges is efficient.
+```sql
+LET $account = ( SELECT * FROM account WHERE name = 'apple' LIMIT 1 );
+LET $payment = ( CREATE payment SET amount = 1991040.13 );
+RELATE $account->made_payment->$payment SET created_at = time::now();
+SELECT ->made_payment->(payment WHERE created_at > time::now() - 1d) FROM $account;
+```
