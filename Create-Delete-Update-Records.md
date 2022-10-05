@@ -1,3 +1,13 @@
+### Create UUID
+```sql
+CREATE type::thing('person', rand::uuid()) SET name = 'Tobie';
+-- person:⟨e67c9462-dd16-48c8-a920-819d1c89f6dd⟩
+```
+```sql
+LET $myid = (CREATE user SET name = 'Lenny', age = 32);
+-- if we use the $myid variable as a value, then SurrealDB presumes that we want the record id, not the whole document content
+CREATE user SET name = 'Kyle', age = 30, friend = $myid.id;
+```
 ### Create a record with a record link
 - select just the id field
 - if you want an array then don't use a LIMIT
