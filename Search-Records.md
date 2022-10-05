@@ -21,7 +21,15 @@ SELECT * FROM person WHERE tags CONTAINSALL ['one', 'four']; -- false
 SELECT * FROM person WHERE tags ?~ 'four' -- true
 SELECT * FROM person WHERE tags ?~ 'for' -- true
 ```
-### Search time-series records
+### Array Types
+```sql
+SELECT friends[*].who.name FROM person:tobie;
+-- or
+SELECT friends.*.who.name FROM person:tobie;
+SELECT friends[WHERE relation = 'brother'].who.name FROM person:tobie;
+```
+
+### Time-series records
 ```sql
 -- Create a record with a complex ID using an array
 CREATE temperature:['London', '2022-08-29T08:03:39'] SET
