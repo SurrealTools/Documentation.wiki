@@ -104,3 +104,19 @@ SELECT * FROM person:1..1000;
 -- Select all temperature records with IDs between the given range
 SELECT * FROM temperature:['London', '2022-08-29T08:03:39']..['London', '2022-08-29T08:09:31'];
 ```
+### Remove a Field
+- NULL adds the field but sets it to null
+- NONE  removes the field completely 
+set field to NONE.
+```sql
+UPDATE <table> set <field> = NONE;
+
+In SCHEMAFULL MODE we can also use
+
+REMOVE FIELD <field> on <Table>
+UPDATE <table>
+```
+OR use UPdat Path
+```sql
+update account patch [{op: "remove", path:"/role"}]
+```
