@@ -1,3 +1,5 @@
+Querying for a field subset requires Surreal to load full row first internally before plucking out the requested fields.
+
 ### Pattern Matching
 ```sql
 SELECT * FROM person WHERE name CONTAINS "something"; -- contains
