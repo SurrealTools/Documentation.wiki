@@ -1,51 +1,10 @@
 
 
-**Imagine that I have the following setup:**
-  
-```sql
-DEFINE FIELD vehicle ON TABLE person TYPE record(car, bike); 
-```
 
 
-Is there a shorthand for creating nested records?**
-```sql
-CREATE movie SET name = 'Star Wars', director = (CREATE director SET name = 'George Lucas');
-```
-**Is it possible to select a subset of fields using dot notation (or any notation) from related records.**
   
-```sql
-SELECT  name, (SELECT id, name FROM $parent.friends) AS friends FROM person;
-```
-The whole query language is designed to operate around embedded fields, and nested documents...
-```sql
--- objects
-UPDATE person:tobie SET my.embedded.object.field = "Test";
-SELECT my.embedded.object.field AS my_field FROM person:tobie; -- returns "Test"
--- or arrays
-UPDATE person:tobie SET my.embedded.tags = [], my.embedded.tags += "Golang", my.embedded.tags += "Rust";
-SELECT my.embedded.tags[1] FROM person:tobie; -- returns "Rust";
-  ```
-Currently the ON DUPLICATE KEY works only for the record id, so if you did...Then that would work.
-```sql
-insert into test (id, provider, externalId, some) values ('test', 'willhaben', '1', '1') ON DUPLICATE KEY UPDATE some = 'fff';
-```
-** If I need to create a record with a record link using a query, how would I achieve that?**
-  
- ```sql
-  CREATE company SET products = "awesome things";
--- 1. select just the id field
--- 2. if you want an array then don't use a LIMIT
--- 3. if you want just a single record, use a LIMIT 1
-CREATE user SET username = "abc", companies = (SELECT id FROM company); -- You want 1 record id
-CREATE user SET username = "abc", company = (SELECT id FROM company LIMIT 1); -- You want an array of record ids
-```
-  
-```sql
-UPDATE person:tobie SET name = "Tobie" RETURN DIFF;
-```
-```sql
-DEFINE FIELD created ON waitlist TYPE datetime VALUE $before OR time::now(); -- If a value already exists, then use that value, otherwise use the current time
-```
+
+
 **How I would be able to do a query between two points?**
   
 ```sql 
