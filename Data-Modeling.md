@@ -154,6 +154,16 @@ create thing:float set num = <float> 4.2;
 create thing:decimal set num = <decimal> 4.2;
 [{"time":"453.885µs","status":"OK","result":[{"id":"thing:decimal","num":"4.2"}]}]
 ``` 
+
+### Datetime
+Datetimes are always stored in UTC (never in the local time that they were entered with), but they do need to be formatted according to ISO format with...
+    1. Date
+    2. Date and time + 'Z'
+    3. Date and time + tz_hours
+    4. Date and time + nanos + 'Z'
+    5. Date and time + nanos + tz_hours
+ "2022-08-13" is already a datetime. No need to cast it to one (albeit it doesn't matter if you do)...
+
 ### Computed fields 
  ```sql
 DEFINE FIELD my_new_field ON TABLE person VALUE function() {
