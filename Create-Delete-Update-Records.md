@@ -1,3 +1,17 @@
+### Create a record with a record link
+- select just the id field
+- if you want an array then don't use a LIMIT
+- if you want just a single record, use a LIMIT 1
+```sql
+CREATE company SET products = "awesome things";
+CREATE user SET username = "abc", companies = (SELECT id FROM company); -- You want 1 record id
+CREATE user SET username = "abc", company = (SELECT id FROM company LIMIT 1); -- You want an array of record ids
+```
+### Return Diff
+```sql
+UPDATE person:tobie SET name = "Tobie" RETURN DIFF;
+```
+
 ### Update Array Fields
 If the field you are updating is already an array, then you can just += "item" to go into the array.If the field doesn't exist, and you want to create an array, then += ["item"] can be used.
 ```sql
