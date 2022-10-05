@@ -194,7 +194,7 @@ DEFINE EVENT email ON TABLE user WHEN $event = "CREATE" AND $after.email THEN ht
 DEFINE EVENT email ON TABLE user WHEN $event = "DELETE" AND $before.email THEN http::post('https://my-api.com/deleted', $before.email);
 ```
 ```sql
-    DEFINE EVENT my_notification ON TABLE user WHEN $event = "UPDATE" THEN http::post('https://my-remote-endpoint.com', { action: $event, data: $this });
+DEFINE EVENT my_notification ON TABLE user WHEN $event = "UPDATE" THEN http::post('https://my-remote-endpoint.com', { action: $event, data: $this });
 ```
  will send the following event...
 ```javascript
