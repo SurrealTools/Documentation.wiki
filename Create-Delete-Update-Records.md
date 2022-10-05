@@ -51,6 +51,13 @@ The /key/:table creates a new record in that table with a random id...
 The /key/:table/:id creates a new record with a specific id in that table..
 
 ### Delete Records
+Delete all records.
+```sql
+    DELETE FROM $thing
+    or
+    DELETE $thing
+    DELETE FROM $thing RETURN $before.name
+```
 Records are not deleted when the field is removed. use 
 ```sql
 REMOVE <field> on <table>
