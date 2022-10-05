@@ -80,3 +80,41 @@ So basically you can improve the query performance by using the correct query th
 ```sql
 SELECT ->knows->(? AS f1)->knows->(? AS f2)->(knows, likes AS e3 WHERE influencer = true)->(? AS f3) FROM person:tobie;
 ```
+you can also use record links (which are just pointers, and not bi-directional)...
+```sql
+UPDATE person:tobie SET name = 'Tobie', friend = person:jaime;
+UPDATE person:jaime SET name = 'Jaime', friend = person:tobie;
+SELECT friend.name FROM person:tobie; -- Will return 'Jaime'
+-- You can traverse records as many times as you want in a query
+SELECT friend.friend.friend.friend.friend.name FROM person:tobie; -- Will return 'Jaime'
+```
+These are very efficient, because they point directly at a single record, and require no lookup or scan.
+You can then define field constraints...
+```sql
+DEFINE FIELD friend ON TABLE person TYPE record (person); -- single type
+DEFINE FIELD friend ON TABLE person TYPE record (person, animal); -- polymorphic types
+DEFINE FIELD friend ON TABLE person TYPE record (person) ASSERT $value != NONE; -- ensure a value is set
+```
+And then you could create a back reference if you want...
+```sql
+DEFINE EVENT friend ON TABLE person WHEN $after.friend THEN (UPDATE $after.friend SET friend += $this);
+```
+Think of a record id, as a foreign key which points out, but doesn't point back in.
+Think of a graph edge, as a bi-directional connection between 2 records.So you could do...
+```sql
+CREATE person:tobie SET name = 'Tobie', brother = person:jaime;
+CREATE person:jaime SET name = 'Jaime', brother = person:tobie;
+SELECT brother.name AS brother FROM person;tobie;
+
+OR
+
+CREATE person:tobie SET name = 'Tobie';
+CREATE person:jaime SET name = 'Jaime';
+RELATE person:tobie->is_brother_of->person:jaime;
+SELECT ->is_brother_of->person.name AS brother FROM person;tobie;
+```
+```sql
+LET $login = ( CREATE login SET ts = time::now() );
+RELATE user:1->logged_in->$login;
+SELECT *, ->logged_in->login.ts FROM user:1;
+```
