@@ -1,3 +1,22 @@
+### Connections
+There are two types of 'connections' in SurrealDB...
+1. Record pointers. These are one direction only...
+```sql
+CREATE person:tobie SET name = 'Tobie';
+CREATE person:jaime SET name = 'Jaime';
+CREATE company:surrealdb SET name = 'SurrealDB', founders = [person:tobie, person:jaime];
+SELECT founders.*.name FROM company:surrealdb;
+```
+2. Graph edge connections. These can be queried in both directions...
+```sql
+CREATE person:tobie SET name = 'Tobie';
+CREATE person:jaime SET name = 'Jaime';
+CREATE company:surrealdb SET name = 'SurrealDB';
+RELATE person:tobie->works_at->company:surrealdb;
+RELATE person:jaime->works_at->company:surrealdb;
+SELECT <-works_at<-person.name AS people FROM company:surrealdb;
+SELECT ->works_at->company.name FROM person;
+```
 ### Graph Edges
 ```sql
 -- Everything is directed in SurrealDB, so an arrow points out to another table, or points in.
