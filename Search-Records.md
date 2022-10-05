@@ -65,3 +65,12 @@ LIVE SELECT * FROM person_by_age;
 ```
 This would then be more efficient, as the live query is only being 'activated' for single record changes, and not potentially large whole tables.
 
+### Single Array Item 
+LIMIT on the subquery will return single item. SurrealDB knows that you just want 1 record, so makes it a record link, not an array of record links...
+This query only return single user from this sub-query.
+```sql
+INSERT INTO post {
+  author: (SELECT id FROM user WHERE name = 'Anna' LIMIT 1)
+};
+```
+
