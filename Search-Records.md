@@ -100,4 +100,8 @@ SELECT *, state.*, country.* FROM city;
 -- or fetching further in more nested records
 SELECT *, state, state.districts AS districts FROM city;
 ```
+### Check if a field exists
+```sql
+SELECT * FROM person WHERE email !== NONE;
+```
 
