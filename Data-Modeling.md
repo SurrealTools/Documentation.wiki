@@ -193,3 +193,18 @@ DEFINE EVENT email ON TABLE user WHEN $before.email != $after.email THEN http::p
 DEFINE EVENT email ON TABLE user WHEN $event = "CREATE" AND $after.email THEN http::post('https://my-api.com/created', $after.email);
 DEFINE EVENT email ON TABLE user WHEN $event = "DELETE" AND $before.email THEN http::post('https://my-api.com/deleted', $before.email);
 ```
+```sql
+    DEFINE EVENT my_notification ON TABLE user WHEN $event = "UPDATE" THEN http::post('https://my-remote-endpoint.com', { action: $event, data: $this });
+```
+ will send the following event...
+```json
+   
+{
+    action: 'UPDATE',
+    data: {
+        id: 'user:testing',
+        name: 'some name',
+        age: 22,
+    }
+}
+```
