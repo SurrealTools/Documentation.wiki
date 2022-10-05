@@ -6,8 +6,7 @@ docker run --rm surrealdb/surrealdb:latest sql --conn http://localhost:8000 --us
 
 docker run --pull --rm surrealdb/surrealdb:latest help
 ```
-**SurrealDB with SSl/TLS**
--------------------------
+### SurrealDB with SSl/TLS
 
 SurrealDB doesn't run with SSL/TLS unless you explicitly start it with a certificate and a key.
 You need to start surreal with the following options:
