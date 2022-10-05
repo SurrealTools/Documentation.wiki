@@ -21,7 +21,10 @@ SurrealDB Record IDs support:
 - Objects: person:{ city: 'London', date: '2022-09-01' }
 - Auto-generated IDs (these look like person:dxbebreslfp0er668y7k)
 
+The default ID is better for URL paths, and easier to write in queries.
+
 Although SurrealDB does parse and store UUIDs as a separate type, for record IDs they are treated as strings, and sorted accordingly with other strings.
+```sql
 
 Record IDs are sorted, so you could use complex record IDs to ensure that new records (writes) always sit next to each other on the storage engine. Because of that, it is likely that the write throughput will be better when writing almost sequential ids (in a single node) - depending on your specific scenario.
 
