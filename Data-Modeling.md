@@ -187,6 +187,17 @@ To ensure that the field does not become an embedded object if it doesn't exist.
 ```sql
 DEFINE FIELD role ON TABLE person TYPE record (role);
 ```
+### Read-Only Fields
+```sql
+-- Set a readonly field which is always a certain value
+DEFINE FIELD enabled ON TABLE user VALUE true;
+-- Set a field which is always a certain value and can't be updated
+DEFINE FIELD created_at ON TABLE user VALUE $value OR time::now();
+-- Set a field which can have a value set, but can't be changed after that
+DEFINE FIELD purchased_at ON TABLE user VALUE $before OR $value;
+-- Set a field which starts at 1, and allows for a new value to be set, but only if it increments
+DEFINE FIELD score ON TABLE user VALUE $value OR $before OR 1 ASSERT $after >= $before;
+```
 ### Table Events
 ```sql
 DEFINE EVENT email ON TABLE user WHEN $before.email != $after.email THEN http::post('https://my-api.com/update', $after);
