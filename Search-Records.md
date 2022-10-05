@@ -1,3 +1,12 @@
+The whole query language is designed to operate around embedded fields, and nested documents...
+```sql
+-- objects
+UPDATE person:tobie SET my.embedded.object.field = "Test";
+SELECT my.embedded.object.field AS my_field FROM person:tobie; -- returns "Test"
+-- or arrays
+UPDATE person:tobie SET my.embedded.tags = [], my.embedded.tags += "Golang", my.embedded.tags += "Rust";
+SELECT my.embedded.tags[1] FROM person:tobie; -- returns "Rust";
+  ```
 Querying for a field subset requires Surreal to load full row first internally before plucking out the requested fields.
 
 If you want to pull out a record itself, make sure you are doing... as that will not scan a whole table...
@@ -5,6 +14,11 @@ If you want to pull out a record itself, make sure you are doing... as that will
 SELECT * FROM person:1;
 -- and not
 SELECT * FROM person WHERE id = person:1;
+```
+select a subset of fields
+To select a subset of fields using dot notation (or any notation) from related records.
+```sql
+SELECT  name, (SELECT id, name FROM $parent.friends) AS friends FROM person;
 ```
 ### Pattern Matching
 ```sql
