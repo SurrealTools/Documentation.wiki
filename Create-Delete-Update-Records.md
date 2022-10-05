@@ -166,3 +166,7 @@ LET $my_records = [person:one, person:two, person:three, person:four];
 CREATE $my_records; -- will create the records, but will cause an error if any exist
 UPDATE $my_records; -- will create the records if they don't exist, and will not cause an error if any exist
 ```
+### Future with sql queries
+```sql
+UPDATE user:test SET recomendedVideos = <future> { (SELECT id FROM video) };
+```
