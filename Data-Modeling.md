@@ -87,8 +87,15 @@ CREATE event:[$date, $counter.value];
 -- Commit all changes
 COMMIT;
 ```
-### Naming Fields
-You can name your fields how you want really. I guess it depends on what languages/backgrounds you come from. In my sense, I like to nest fields...
+### Naming Guideline
+You can name your fields how you want really. I guess it depends on what languages/backgrounds you come from. 
+- Use singular nouns for main tables... person NOT people, user NOT users...This is because of record links... people:tobie does not make as much sense as person:tobie
+- Use snake_case for edge tables (if you want)...
+```sql
+RELATE person:tobie->purchased->product:macbook
+RELATE person:tobie->bought_product->product:macbook 
+```
+In my sense, I like to nest fields...
 **Object Types**
 
  ```sql
