@@ -218,3 +218,33 @@ DEFINE EVENT my_notification ON TABLE user WHEN $event = "UPDATE" THEN http::pos
     }
 }
 ```
+### DEFINE TABLE @name DROP
+- Basically, the DROP keyword configures a table to ignore all writes. 
+- It's useful if you have many high-frequency readings (CPU/temperature), and you actually just need to aggregate this data together in a streaming/rolling manner. 
+- So what you can do is define foreign tables / views, which read off of the 'dropped' table, while the actual event data is not stored and not taking up any data storage space...
+```sql
+-- Drop all writes to the 'temperature' table
+DEFINE TABLE temperature DROP;
+DEFINE FIELD city ON temperature TYPE string;
+DEFINE FIELD temp ON temperature TYPE float;
+DEFINE FIELD time ON temperature TYPE datetime;
+-- Create tables to aggregate temperature readings
+DEFINE TABLE average_temperature_by_city_by_day AS
+  SELECT
+    math::mean(temp) AS average,
+    time::group(time, 'day') AS day,
+    city
+  FROM
+    temperature
+  GROUP BY city, day
+;
+DEFINE TABLE average_temperature_by_city_by_hour AS
+  SELECT
+    math::mean(temp) AS average,
+    time::group(time, 'hour') AS hour,
+    city
+  FROM
+    temperature
+  GROUP BY city, hour
+;
+```
