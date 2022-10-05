@@ -199,4 +199,9 @@ SElECT * FROM meta::tb(person:tobie);
 -- This will return 'tobie'
 SElECT * FROM meta::id(person:tobie);
 ```
+**Question:** How could I return the string '2022-10-03' from a date (2022-10-13T00:00:00Z)?
+
+```sql
+SELECT *, string::slice(date, 1, 10) AS date FROM schedule
+```
 
