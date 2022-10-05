@@ -150,3 +150,9 @@ OR use UPdat Path
 ```sql
 update account patch [{op: "remove", path:"/role"}]
 ```
+### Separate record for each array object
+```sql
+LET $my_records = [person:one, person:two, person:three, person:four];
+CREATE $my_records; -- will create the records, but will cause an error if any exist
+UPDATE $my_records; -- will create the records if they don't exist, and will not cause an error if any exist
+```
