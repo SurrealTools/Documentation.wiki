@@ -1,0 +1,1 @@
+Currently all transactions (and every write) to SurrealDB use Snapshot Isolation.
