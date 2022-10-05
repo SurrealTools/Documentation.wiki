@@ -1,5 +1,4 @@
-**Docker**
-----------------
+### Docker
 
 ```shell
 docker run --rm -p 8000:8000 -v /tmp:/tmp surrealdb/surrealdb:latest start --user root --pass root file:/tmp/my_db
