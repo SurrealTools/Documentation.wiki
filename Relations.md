@@ -193,3 +193,13 @@ SELECT ->knows->(person AS connections) FROM person:john FETCH connections;
 ```sql
 SELECT *, ->(bought AS bought)->item.* AS items FROM user:1 FETCH bought;
  ```
+  
+**Question:** Does anyone know how you get fields on the relate edge in a query like this?
+```sql 
+SELECT ->print->file.* FROM printer:1
+```
+**Answer:**
+
+```sql
+SELECT ->(print AS prints)->(file AS files) FROM printer:1 FETCH prints, files;
+```
