@@ -30,3 +30,14 @@ CREATE event:[$date, $counter.value];
 -- Commit all changes
 COMMIT;
 ```
+### Single and Polymorphic Types
+```sql
+DEFINE FIELD author ON TABLE book TYPE record (author); -- single type
+DEFINE FIELD author ON TABLE book TYPE record (author, person); -- polymorphic types
+DEFINE FIELD author ON TABLE book TYPE record (author) ASSERT $value != NONE; -- ensure a value is set
+```
+### Record Pointers
+SurrealDB, the record pointers point directly to a record. There is no table lookup, scans, or index lookups. So the 1:N, N:1, or N:M is pretty efficient. In regular SQL, you do have to have the child id on the parent record, and the parent id on the child record
+```sql
+DEFINE EVENT author ON TABLE book WHEN true THEN (UPDATE $after.author SET books += $this);
+```
