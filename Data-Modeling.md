@@ -89,6 +89,14 @@ create thing:float set num = <float> 4.2;
 create thing:decimal set num = <decimal> 4.2;
 [{"time":"453.885µs","status":"OK","result":[{"id":"thing:decimal","num":"4.2"}]}]
 ``` 
+### Computed fields 
+ ```sql
+DEFINE FIELD my_new_field ON TABLE person VALUE function() {
+  return 'something from javascript';
+};
+Or you could use futures...
+DEFINE FIELD releasedate ON TABLE movie VALUE <future> { releasedate - time::now() };
+```
 ### Future
 The <future> is useful if you are calculating or comparing to something that changes (time::now() for instance). The benefit of <future> values are when you are dealing with dynamically changing data (i.e comparing something to the current time like a countdown, or a specific date in the future, or something like that)... that will ALWAYS have a different result EVERY time it is selected and output. To reiterate, futures are great for constantly changing dynamic values (that are always different regardless of any changes to the record data). Computed fields are actually computed and stored on the record when inserting/updating, and are only ever changed when the record fields that they rely on are updated..
 ```sql
