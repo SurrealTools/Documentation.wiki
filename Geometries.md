@@ -1,3 +1,4 @@
+### Geo Fields
 Define geometries in SQL as part of a schema
 ```sql
 -- Allow any geometry type
