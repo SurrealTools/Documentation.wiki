@@ -212,6 +212,11 @@ To ensure that the field does not become an embedded object if it doesn't exist.
 ```sql
 DEFINE FIELD role ON TABLE person TYPE record (role);
 ```
+### Previous or Default Value
+If a value already exists, then use that value, otherwise use the current time
+```sql
+DEFINE FIELD created ON waitlist TYPE datetime VALUE $before OR time::now(); 
+```
 ### Read-Only Fields
 ```sql
 -- Set a readonly field which is always a certain value
@@ -300,5 +305,6 @@ LET $comment = (CREATE comment SET text = 'Wow this is cool');
 RELATE $comment->commented_on->post:surrealdb SET time = time::now();
 SELECT ->commented_on->comment.text AS all_comments FROM post:surrealdb;
 ```
+
 
 
