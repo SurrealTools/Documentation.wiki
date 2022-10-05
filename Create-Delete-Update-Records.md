@@ -59,6 +59,10 @@ Which will generate records with integer IDs that go from 1 to 1000.
 The /key/:table creates a new record in that table with a random id...
 The /key/:table/:id creates a new record with a specific id in that table..
 
+### Create nested records
+```sql
+CREATE movie SET name = 'Star Wars', director = (CREATE director SET name = 'George Lucas');
+```
 ### Delete Records
 Delete all records.
 ```sql
