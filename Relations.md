@@ -133,11 +133,11 @@ SELECT ->made_payment->(payment WHERE created_at > time::now() - 1d) FROM $accou
 RELATE user:tobie->write->article:surreal SET tags = ['golang', 'rust'], time.written = time::now();
 RELATE person:tobie->purchased->product:macbook SET time.purchased = time::now(), amount = 3000.00, currency = 'USD';
 ```
-**Question:**I have a sample data of beverage->soldin->coffeeshop attaching a price to the soldin relationsip. I'm trying to get query.
+**Question:** I have a sample data of beverage->soldin->coffeeshop attaching a price to the soldin relationsip. I'm trying to get query.
 ```sql
 SELECT name, ->(soldin AS soldin)->(coffeeshop AS shop) from beverage:latte;
 ```
-**Question:**if I have two records executed with CREATE person:john set name="john" and CREATE person:peter set name="peter" then I called this, RELATE person:john->knows-person:peter, what is my query so that I can get all the persons who john knows
+**Question:** if I have two records executed with CREATE person:john set name="john" and CREATE person:peter set name="peter" then I called this, RELATE person:john->knows-person:peter, what is my query so that I can get all the persons who john knows
 ```sql
 SELECT name, ->knows FROM person:john;
 ```
