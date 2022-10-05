@@ -44,6 +44,24 @@ But for flexibility you can create a record with any text for the ID ...
 ```sql
 SELECT * FROM person:⟨this is my record id⟩
 ```
+The record id can be a uuid, but because of the - characters is needs to be enclosed within certain characters...
+```sql
+CREATE person:test SET name = 'test';
+CREATE person:`this is an id with spaces` SET name = 'test';
+CREATE person:`e030f6a5-5b11-4cde-adfb-e81d0e12d6e0` SET name = 'test';
+-- You can also use angle brackets (not found on a keyboard though)...
+CREATE person:test SET name = 'test';
+CREATE person:⟨this is an id with spaces⟩ SET name = 'test';
+CREATE person:⟨8424486b-85b3-4448-ac8d-5d51083391c7⟩ SET name = 'test';
+-- Or using a function
+CREATE type::thing('person', '8424486b-85b3-4448-ac8d-5d51083391c7') SET name = 'test';
+```
+Alternatively, from a client library you could run...
+```sql
+db.query("UPDATE type::thing('person', 'e030f6a5-5b11-4cde-adfb-e81d0e12d6e0') SET name = $name;", {
+    name: 'test'
+});
+```
 ### Complex Record IDs
 For values locality, one method would be to use complex record IDs. https://surrealdb.com/releases#v1-0-0-beta-7
 
