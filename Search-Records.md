@@ -110,4 +110,17 @@ You can't do array indexing (yet) on an array itself, but you can on fields, and
 LET $value = [1,2,3];
 SELECT * FROM $value[1];
 ```
+### Separate Parameters from query
+We can use params...
+```sql
+LET $name = "Zafar"
+LET $other = "sdfsdf"
+UPDATE type::thing('user', $id) SET name = $name, something.else = $other;
+```
+You can then submit data to the query in the client libraries... 
+```sql
+let people = await surreal.query("SELECT * FROM article WHERE status INSIDE $status", {
+  status: ["live", "draft"],
+});
+```
 
