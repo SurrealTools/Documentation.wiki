@@ -13,3 +13,5 @@ You need to start surreal with the following options:
 ```shel
 surreal start --web-crt my_certificate.crt --web-key my_certificate.key
 ```
+### Cache CORS request
+https://httptoolkit.tech/blog/cache-your-cors/
