@@ -59,3 +59,27 @@ UPDATE <tabele> OR UPDATE <table> SET <field> = none
 - If a field with constraints is added later on then the constaint is not enforced on existing records.
 - Schemaless and schemafull has not effect. If a field is defined then constaint is enforced or new records.
 - If table is Schemafull then any extra undefined field will not be added to new record.
+
+### Create time-series records
+```sql
+-- Create a record with a complex ID using an array
+CREATE temperature:['London', '2022-08-29T08:03:39'] SET
+    location = 'London',
+    date = '2022-08-29T08:03:39',
+    temperature = 23.7
+;
+-- Create a record with a complex ID using an object
+CREATE temperature:{ location: 'London', date: '2022-08-29T08:03:39' } SET
+    location = 'London',
+    date = '2022-08-29T08:03:39',
+    temperature = 23.7
+;
+-- Select a specific record using a complex ID
+SELECT * FROM temperature:['London', '2022-08-29T08:03:39'];
+
+Then you can also use record ranges to query specific ranges of records...
+-- Select all person records with IDs between the given range
+SELECT * FROM person:1..1000;
+-- Select all temperature records with IDs between the given range
+SELECT * FROM temperature:['London', '2022-08-29T08:03:39']..['London', '2022-08-29T08:09:31'];
+```
