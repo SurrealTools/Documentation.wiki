@@ -1,8 +1,4 @@
-**Do I get it right that I can actually speed ordered queries by defining a table which is already ordered by a field that I need?
-DEFINE TABLE pools_by_liquidity AS SELECT * FROM pool ORDER BY liquidityUSD**
-
-'foreign tables' don't have orders, or limits. But they are great for speeding up GROUP BY or WHERE filters on a specific table.
-
+### COUNT Function
 The count() function has a couple of different uses...
 1. The first is to aggregate data in a GROUP BY clause...
 ```sql
@@ -17,8 +13,14 @@ SELECT count(tags) AS total_tags FROM person;
 ```sql
 SELECT count(->knows->person) AS total_friends FROM person;
 ```
+### Q and A
+**Question: **Do I get it right that I can actually speed ordered queries by defining a table which is already ordered by a field that I need?
+```sql
+DEFINE TABLE pools_by_liquidity AS SELECT * FROM pool ORDER BY liquidityUSD
+```
+**Answer: **'foreign tables' don't have orders, or limits. But they are great for speeding up GROUP BY or WHERE filters on a specific table.
 
-I have datalake-like tables (append-only): user, login-log. It's collecting just fine, but also I want to have a new BI-like  table, say, user-statistic, where I want to show the user plus the count of login attempts within the last 30 days.
+**Question:** I have datalake-like tables (append-only): user, login-log. It's collecting just fine, but also I want to have a new BI-like  table, say, user-statistic, where I want to show the user plus the count of login attempts within the last 30 days.
 ```sql
 DEFINE TABLE login;
 
@@ -41,7 +43,7 @@ CREATE login SET user = user:tobie, time = time::now();
 SELECT * FROM logins_by_user_by_month WHERE user = user:tobie AND month = "2022-09-00";
 ```
 
-
+### Solutions
 you need to add the ‘agility’ field to the SELECT expression. Then you can group by the ‘agility’ field.
 ```sql
 SELECT math::sum(strength), agility FROM player GROUP BY agility;
