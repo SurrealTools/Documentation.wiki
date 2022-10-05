@@ -176,6 +176,16 @@ Or you could use futures...
 DEFINE FIELD releasedate ON TABLE movie VALUE <future> { releasedate - time::now() };
 DEFINE FIELD age ON TABLE person VALUE <future> { duration::years(time::now() - birthday) };
 ```
+```sql
+DEFINE FIELD slug ON TABLE feature TYPE string
+  VALUE
+    IF $value THEN
+      string::slug($value)
+    ELSE
+      string::slug(title)
+    END
+;
+```
 ### Future
 The <future> is useful if you are calculating or comparing to something that changes (time::now() for instance). The benefit of <future> values are when you are dealing with dynamically changing data (i.e comparing something to the current time like a countdown, or a specific date in the future, or something like that)... that will ALWAYS have a different result EVERY time it is selected and output. To reiterate, futures are great for constantly changing dynamic values (that are always different regardless of any changes to the record data). Computed fields are actually computed and stored on the record when inserting/updating, and are only ever changed when the record fields that they rely on are updated..
 ```sql
