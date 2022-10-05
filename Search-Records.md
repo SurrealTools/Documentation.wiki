@@ -12,6 +12,7 @@ SELECT * FROM person WHERE emails.*.value *= /gmail.com$/; -- all email values e
 SELECT * FROM person WHERE emails.*.value *~ "GMail"; -- all email values fuzzy match
 ```
 ### CONTAINS Queries
+The CONTAINS operator is case sensitive.
 ```sql
 CREATE person:test SET tags = ['one', 'two', 'three', 'fourth'];
 SELECT * FROM person WHERE tags CONTAINS 'one'; -- true
@@ -21,6 +22,19 @@ SELECT * FROM person WHERE tags CONTAINSALL ['one', 'four']; -- false
 SELECT * FROM person WHERE tags ?~ 'four' -- true
 SELECT * FROM person WHERE tags ?~ 'for' -- true
 ```
+### Fuzzy matches
+The contains operator matches case sensitively for what it’s operating on.You could do something like this (it's not the same because it fuzzy matches)...
+```sql
+SELECT * FROM ["one", "two", "three"] ?~ "THree"; -- true
+-- But it wil also match
+SELECT * FROM ["one", "two", "three"] ?~ "THr"; -- true
+SELECT * FROM ["one", "two", "three"] ?= /^(?i)Three$/; -- true
+```
+- ?= operator check that ANY item in the array is equal to...
+- ^ part of the regex matches the start of the string
+- (?i) part of the regex matches insentively
+- $ part of the regex matches the end of the string
+
 ### Array Types
 ```sql
 SELECT friends[*].who.name FROM person:tobie;
