@@ -137,3 +137,13 @@ RELATE person:tobie->purchased->product:macbook SET time.purchased = time::now()
 ```sql
 SELECT name, ->(soldin AS soldin)->(coffeeshop AS shop) from beverage:latte;
 ```
+**Question:**if I have two records executed with CREATE person:john set name="john" and CREATE person:peter set name="peter" then I called this, RELATE person:john->knows-person:peter, what is my query so that I can get all the persons who john knows
+```sql
+SELECT name, ->knows FROM person:john;
+```
+**Question:** How can I get all the id and names of the people john knows without calling select from each of them because that SELECT statement you showed will give only the document ids(knows:record_id) of the person john knows.
+```sql
+SELECT ->knows->person.* FROM person:john;
+or
+SELECT ->knows->(person AS connections) FROM person:john FETCH connections;
+```
