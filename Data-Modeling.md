@@ -55,7 +55,6 @@ And then perform a range query on those records...
 ```sql
 SELECT * FROM restaurant:{ country: 'GBR', hash: 'abcde' }..{ country: 'GBR', hash: 'efghi' };
 ```
-
 **Ascending Integer Ids**
 
 you can't do ascending integer ids in SurrealDB yet. So you could specify a number, but not have that auto-increment. Maybe something like this would work though
@@ -105,7 +104,12 @@ SELECT friends[*].who.name FROM person:tobie;
 SELECT friends.*.who.name FROM person:tobie;
 SELECT friends[WHERE relation = 'brother'].who.name FROM person:tobie;
 ```
-
+### Enums
+```sql
+DEFINE FIELD mood ON TABLE person TYPE string ASSERT $value IN ['sad', 'ok', 'happy'];
+or if you want mutliple different potential types on a field...!?
+DEFINE FIELD mood ON TABLE person TYPE any ASSERT $value IN ['sad', true, 'happy'];
+```
 
 
 ### Single and Polymorphic Types
