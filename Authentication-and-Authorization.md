@@ -205,9 +205,42 @@ DEFINE TABLE person SCHEMALESS PERMISSIONS FOR select FULL FOR create, update, d
 DEFINE FIELD password ON TABLE person TYPE string PERMISSIONS NONE;
 ```
 ### Q and A
-**If I have seven user roles, would assigning each to a different scope make the most sense?**
+**Question: ** Is it possible to set permissions for objects stored in an array? 
 
-It's very flexible, I guess it depends on how the user roles will login. Are the different users in different tables? Usually if you have an admin table and a user table, you would use a different scope for signin for each. If the users signin the same way, but there is a field on the user record which denotes what permissions levels they have, thenyou could just do one scope.Once you have signed in the user, you can access the user record in PERMISSION clauses by using $auth.
+**Answer** This isn't possible (yet) because the array item doesn't know which item it is. You can do it with specific array ids, but obviously it doesn't have the same simplicity
+```sql
+DEFINE TABLE lobby
+  PERMISSIONS
+    FOR select FULL
+    FOR create, update, delete NONE;
+DEFINE FIELD game ON lobby TYPE object;
+DEFINE FIELD game.roles ON lobby TYPE array;
+DEFINE FIELD game.roles[0] ON lobby TYPE object;
+DEFINE FIELD game.roles[0].player ON lobby TYPE string;
+DEFINE FIELD game.roles[0].role ON lobby TYPE string
+  PERMISSIONS
+    FOR select WHERE game.roles[0].player = $auth.id
+    FOR update, create, delete NONE;
+DEFINE FIELD game.roles[1] ON lobby TYPE object;
+DEFINE FIELD game.roles[1].player ON lobby TYPE string;
+DEFINE FIELD game.roles[1].role ON lobby TYPE string
+  PERMISSIONS
+    FOR select WHERE game.roles[1].player = $auth.id
+    FOR update, create, delete NONE;
+```
+**Question:** For permissions, can I access scope as a variable? 
+
+**Answer:** $scope is a specific parameter.
+```sql
+DEFINE TABLE lobby PERMISSIONS FOR SELECT WHERE $scope = "admin";
+```
+The $auth parameter refers to the currently selected record in the SIGNUP / SIGNIN clause in the SCOPE. So effectively the logged in user or something like that.
+```sql
+SELECT * FROM $auth.account; -- This would select the accunt field from the logged in user
+```
+**Question:** If I have seven user roles, would assigning each to a different scope make the most sense?
+
+**Answer:** It's very flexible, I guess it depends on how the user roles will login. Are the different users in different tables? Usually if you have an admin table and a user table, you would use a different scope for signin for each. If the users signin the same way, but there is a field on the user record which denotes what permissions levels they have, thenyou could just do one scope.Once you have signed in the user, you can access the user record in PERMISSION clauses by using $auth.
 ```sql
 DEFINE TABLE order PERMISSIONS FOR update WHERE $auth.permissions.update_orders = true;
 ```
