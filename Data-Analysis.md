@@ -118,3 +118,17 @@ Should return
 SELECT math::sum(math::sum(scores)) FROM player GROUP BY ALL;
 ```
 will return all of the aggregated scores, for all players together. the GROUP BY aggregate applies to the outermost function only.
+
+### Aggregate on LIVE queries
+You won't ever be able to run aggregate (GROUP BY clauses) on LIVE queries, but you can do it a different/better way...
+2. What you will be able to do is create a computed view...
+```sql
+DEFINE TABLE person_by_age AS
+  SELECT math::mean(age), country FROM person GROUP BY country
+;
+```
+and then create a live query which watches that table/view...
+```sql
+LIVE SELECT * FROM person_by_age;
+```
+This would then be more efficient, as the live query is only being 'activated' for single record changes, and not potentially large whole tables.
