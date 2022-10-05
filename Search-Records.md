@@ -124,3 +124,15 @@ let people = await surreal.query("SELECT * FROM article WHERE status INSIDE $sta
 });
 ```
 
+### Q and A
+**Question:** How can I see how many cars does the person have without adding a vehicleType to Car and Bike tables? is something like this possible? select vehicle from person where (type vehicle == car) ??
+  
+**Answer:** we could improve this so you can detect the record type, but in the meantime ...
+```sql
+DEFINE FIELD vehicles ON TABLE person TYPE array;
+DEFINE FIELD vehicles.* ON TABLE person record (car, bike);
+DEFINE FIELD type ON TABLE car VALUE 'car';
+DEFINE FIELD type ON TABLE bike VALUE 'bike';
+SELECT vehicles[WHERE type = 'car'] FROM person;
+```
+
