@@ -1,4 +1,4 @@
-define geometries in SQL as part of a schema
+Define geometries in SQL as part of a schema
 ```sql
 -- Allow any geometry type
 DEFINE FIELD location ON TABLE restaurant TYPE geometry(feature);
