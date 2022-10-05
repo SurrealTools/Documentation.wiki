@@ -48,3 +48,34 @@ SurrealDB, the record pointers point directly to a record. There is no table loo
 ```sql
 DEFINE EVENT author ON TABLE book WHEN true THEN (UPDATE $after.author SET books += $this);
 ```
+### Future
+The <future> is useful if you are calculating or comparing to something that changes (time::now() for instance).
+```sql
+-- Re-computed every time the data is selected...
+DEFINE FIELD difference ON metrics VALUE <future> { expected_sales - previous_sales };
+-- Calculated only once, when the record is updated...
+DEFINE FIELD difference ON metrics TYPE int VALUE $this.expected_sales - $this.previous_sales;
+```
+```sql
+DEFINE FIELD difference ON metrics TYPE any VALUE <future> { expected_sales - previous_sales };
+-- or just
+DEFINE FIELD difference ON metrics VALUE <future> { expected_sales - previous_sales };
+DEFINE FIELD difference ON metrics VALUE <future> { expected_sales - previous_sales };
+
+### Assert/Validation
+-- if it has to be a positive number
+DEFINE FIELD previous_sales ON metrics TYPE INT ASSERT $value > 0;
+-- or if the number should only ever increase
+DEFINE FIELD previous_sales ON metrics TYPE INT ASSERT $after >= $before;
+```
+you also have access to the current record/document with the $this variable. So you could do...
+```sql
+DEFINE FIELD previous_sales ON metrics TYPE int ASSERT
+    IF $this.rank > 10 THEN
+         $value > 100
+    ELSE
+        $value > 10 
+    END
+;
+```
+
