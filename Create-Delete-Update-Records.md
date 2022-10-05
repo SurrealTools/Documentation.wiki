@@ -30,6 +30,9 @@ UPDATE person:tobie PATCH [{ op: "replace", path: "/email", value: "test@surreal
 Specify a record link type in a DEFINE FIELD statement
 ---  With path you can add elements to arrays, update elements in the middle of an array, change bits of text using Diff-match-path, and so on.... https://jsonpatch.com/ We support the add, remove, replace, and change operations (change is for diff-match-patching text)...
 ```
+
+LIVE and UPDATE has a way to get diffs for updated records. $before and $after values and $diff.
+
 ### Create records for testing
 To speed up inserts for testing you can use: 
 ```sql
