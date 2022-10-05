@@ -27,3 +27,22 @@ UPDATE person:tobie PATCH [{ op: "replace", path: "/email", value: "test@surreal
 Specify a record link type in a DEFINE FIELD statement
 ---  With path you can add elements to arrays, update elements in the middle of an array, change bits of text using Diff-match-path, and so on.... https://jsonpatch.com/ We support the add, remove, replace, and change operations (change is for diff-match-patching text)...
 ```
+### Create records for testing
+To speed up inserts for testing you can use: 
+```sql
+CREATE |person:1000| CONTENT {
+    name: rand::string(10),
+    age: rand::int(1, 100),
+};
+```
+Which will generate records with random UUIDs. Alternatively if you want incrementing IDs for testing then you can use: 
+```sql
+CREATE |person:1..1000| CONTENT {
+    name: rand::string(10),
+    age: rand::int(1, 100),
+};
+```
+Which will generate records with integer IDs that go from 1 to 1000.
+
+The /key/:table creates a new record in that table with a random id...
+The /key/:table/:id creates a new record with a specific id in that table..
