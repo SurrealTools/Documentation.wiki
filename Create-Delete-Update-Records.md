@@ -70,6 +70,17 @@ UPDATE <tabele> OR UPDATE <table> SET <field> = none
 - Schemaless and schemafull has not effect. If a field is defined then constaint is enforced or new records.
 - If table is Schemafull then any extra undefined field will not be added to new record.
 
+### Cascading Deletes
+Currently SurrealDb doesn't do cascading deletes. You can use EVENTs to do the same thing though...
+```sql
+DEFINE EVENT delete_user ON TABLE user WHEN $event = "DELETE" THEN (DELETE FROM $before.addresses);
+```
+In events there are...
+1. $before which is a reference to the document/record before any updates were made.
+2. $after which is a reference to the document/record after any updates were made.
+3. $event which is the event type (CREATE, UPDATE, DELETE).
+4. $value which is an alias of $after.
+
 ### Create time-series records
 ```sql
 -- Create a record with a complex ID using an array
