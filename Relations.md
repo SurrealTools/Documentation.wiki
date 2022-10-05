@@ -75,6 +75,11 @@ FETCH
 ```sql
 DELETE interested_in WHERE in.username = 'user_male' AND out = gender:female
 ```
+```sql
+LET $from = type::thing($baseTbl, $baseId);
+LET $with = type::thing($otherTbl, $otherId);
+RELATE $from->relation->$with;
+```
 ### Q and A
 Quick question regarding graph and RELATE statement. Assume CONTENT is properties on the edge. Is the edge bidirectional? Also, can I filter results based on CONTENT in the edge?
 https://github.com/orgs/surrealdb/discussions/167#discussioncomment-3732624
