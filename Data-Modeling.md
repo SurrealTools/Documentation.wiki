@@ -135,8 +135,6 @@ DEFINE FIELD mood ON TABLE person TYPE string ASSERT $value IN ['sad', 'ok', 'ha
 or if you want mutliple different potential types on a field...!?
 DEFINE FIELD mood ON TABLE person TYPE any ASSERT $value IN ['sad', true, 'happy'];
 ```
-
-
 ### Single and Polymorphic Types
 ```sql
 DEFINE FIELD author ON TABLE book TYPE record (author); -- single type
@@ -216,6 +214,11 @@ DEFINE FIELD role ON TABLE person TYPE record (role);
 If a value already exists, then use that value, otherwise use the current time
 ```sql
 DEFINE FIELD created ON waitlist TYPE datetime VALUE $before OR time::now(); 
+```
+### CreatedAt/UpdatedAt
+```sql
+DEFINE FIELD createdAt ON waitlist TYPE datetime VALUE $before OR time::now();
+DEFINE FIELD updatedAt ON waitlist TYPE datetime VALUE time::now();
 ```
 ### Read-Only Fields
 ```sql
