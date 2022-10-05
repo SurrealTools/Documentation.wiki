@@ -244,3 +244,14 @@ SELECT * FROM $auth.account; -- This would select the accunt field from the logg
 ```sql
 DEFINE TABLE order PERMISSIONS FOR update WHERE $auth.permissions.update_orders = true;
 ```
+**Question:** Create a way for admin users to sign in (you can also use external auth for this)...
+```sql
+DEFINE SCOPE admin SESSION 1h
+  SIGNIN ( SELECT * FROM admin WHERE email = $email AND crypto::argon2::compare(pass, $pass) );
+-- You can only update the role of a user if you are logged in as an admin user to the 'admin' scope.
+DEFINE FIELD role ON TABLE user
+  PERMISSIONS
+    FOR select FULL,
+    FOR create, update, delete WHERE $scope = 'admin';
+```
+So then if a user did try to update their role (and they aren't logged in as an admin user), then the field change will be ignored. So it doesn't matter what they 'inject' or how they change the query - they can be blocked from doing this they shouldn't be able to do.
