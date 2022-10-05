@@ -1,3 +1,6 @@
+### Array Fields
+If the field you are updating is already an array, then you can just += "item" to go into the array.If the field doesn't exist, and you want to create an array, then += ["item"] can be used.
+
 ### Content, Merge and Patch
 - CONTENT / REPLACE sets all of the record fields to the fields in the object
 - MERGE overwrites the record fields which are in the specified object
