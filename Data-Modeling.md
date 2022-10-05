@@ -1,7 +1,29 @@
+### SCHEMAFULL mode
+When in SCHEMAFULL mode you need to define EVERY field...
+```sql
+ DEFINE TABLE person SCHEMAFULL;
+DEFINE FIELD info ON person TYPE object;
+DEFINE FIELD info.hello ON person TYPE number;
+
+CREATE person:me CONTENT {
+    info: {
+        hello: 123
+    }
+};
+```
+
 ### IDs in Surreal
-- Integer IDs (1, 2, 3)
-- Any string for an ID (any text or a UUID)
+SurrealDB Record IDs support:
+- Integers: person:1, person:1000
+- Strings: person:test, person: 5349b4ddd2781d08c09890f3
+- Complex strings: person:⟨fb2cd733-eec4-4354-b070-3aba18c2a67a⟩ (can also use backticks
+- Arrays: person:['London', '2022-09-01']
+- Objects: person:{ city: 'London', date: '2022-09-01' }
 - Auto-generated IDs (these look like person:dxbebreslfp0er668y7k)
+
+Although SurrealDB does parse and store UUIDs as a separate type, for record IDs they are treated as strings, and sorted accordingly with other strings.
+
+Record IDs are sorted, so you could use complex record IDs to ensure that new records (writes) always sit next to each other on the storage engine. Because of that, it is likely that the write throughput will be better when writing almost sequential ids (in a single node) - depending on your specific scenario.
 
 Records IDs appear as strings, but are not stored as strings.However you can also use backticks...
 ```sql
@@ -48,6 +70,15 @@ SurrealDB, the record pointers point directly to a record. There is no table loo
 ```sql
 DEFINE EVENT author ON TABLE book WHEN true THEN (UPDATE $after.author SET books += $this);
 ```
+### Number Format
+SurrealDB currently defaults non-integers to decimals not floats:
+```sql
+create thing:float set num = <float> 4.2;
+[{"time":"543.52µs","status":"OK","result":[{"id":"thing:float","num":4.2}]}]
+create thing:decimal set num = <decimal> 4.2;
+[{"time":"453.885µs","status":"OK","result":[{"id":"thing:decimal","num":"4.2"}]}]
+``` 
+
 ### Future
 The <future> is useful if you are calculating or comparing to something that changes (time::now() for instance).
 ```sql
@@ -61,6 +92,8 @@ DEFINE FIELD difference ON metrics TYPE any VALUE <future> { expected_sales - pr
 -- or just
 DEFINE FIELD difference ON metrics VALUE <future> { expected_sales - previous_sales };
 DEFINE FIELD difference ON metrics VALUE <future> { expected_sales - previous_sales };
+```
+That field will always be computed each time the record is updated, and either of those values are changed...And then that value is stored on the record itself, and not computed each time the record is 'output'.
 
 ### Assert/Validation
 -- if it has to be a positive number
@@ -77,5 +110,14 @@ DEFINE FIELD previous_sales ON metrics TYPE int ASSERT
         $value > 10 
     END
 ;
+```
+**Every FIELD AND EVENT has:**
+
+1. $value which refers to the current value being passed in
+2. $before which refers to the previous value before any updates were made
+3. $after which refers to the value that it has been changed to (same as $value)
+4. You can also access other fields in the document, just by specifying them by name (no need for $ or anything)...
+```sql
+DEFINE FIELD total_amount ON TABLE order VALUE net_price + shipping;
 ```
 
