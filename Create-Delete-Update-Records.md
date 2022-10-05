@@ -170,3 +170,7 @@ UPDATE $my_records; -- will create the records if they don't exist, and will not
 ```sql
 UPDATE user:test SET recomendedVideos = <future> { (SELECT id FROM video) };
 ```
+### Negate boolean value
+```sql
+UPDATE superhero:batman SET canfly = (canfly == false) ?;
+```
