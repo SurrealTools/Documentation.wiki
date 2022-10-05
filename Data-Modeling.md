@@ -70,6 +70,44 @@ CREATE event:[$date, $counter.value];
 -- Commit all changes
 COMMIT;
 ```
+### Naming Fields
+You can name your fields how you want really. I guess it depends on what languages/backgrounds you come from. In my sense, I like to nest fields...
+**Object Types**
+
+ ```sql
+DEFINE FIELD name ON TABLE person TYPE object;
+DEFINE FIELD name.first ON TABLE person TYPE string;
+DEFINE FIELD name.last ON TABLE person TYPE string;
+```
+**Array Types**
+  
+```sql
+DEFINE FIELD hobbies ON TABLE person TYPE array;
+DEFINE FIELD hobbies.* ON TABLE person TYPE object;
+DEFINE FIELD hobbies.*.name ON TABLE person TYPE string;
+  
+-- You can define arrays of record IDs
+DEFINE FIELD friends ON TABLE person TYPE array;
+DEFINE FIELD friends.* ON TABLE person TYPE record (person);
+-- This allows you to specify embedded objects too
+DEFINE FIELD friends ON TABLE person TYPE array;
+DEFINE FIELD friends.* ON TABLE person TYPE object;
+DEFINE FIELD friends.*.relation ON TABLE person TYPE string;
+DEFINE FIELD friends.*.who ON TABLE person TYPE record (person);
+  
+CREATE person:tobie SET friends = [
+  { who: person:jaime, relation: 'brother' },
+  { who: person:bob, relation: 'schoolfriend' },
+];
+  
+SELECT friends[*].who.name FROM person:tobie;
+-- or
+SELECT friends.*.who.name FROM person:tobie;
+SELECT friends[WHERE relation = 'brother'].who.name FROM person:tobie;
+```
+
+
+
 ### Single and Polymorphic Types
 ```sql
 DEFINE FIELD author ON TABLE book TYPE record (author); -- single type
