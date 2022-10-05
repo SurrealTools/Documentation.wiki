@@ -9,3 +9,13 @@ SELECT * FROM person WHERE emails.*.value ?~ "GMail"; -- any email value fuzzy m
 SELECT * FROM person WHERE emails.*.value *= /gmail.com$/; -- all email values end with gmail.com
 SELECT * FROM person WHERE emails.*.value *~ "GMail"; -- all email values fuzzy match
 ```
+### CONTAINS Queries
+```sql
+CREATE person:test SET tags = ['one', 'two', 'three', 'fourth'];
+SELECT * FROM person WHERE tags CONTAINS 'one'; -- true
+SELECT * FROM person WHERE tags CONTAINSNOT 'four'; -- true
+SELECT * FROM person WHERE tags CONTAINSANY ['one', 'four']; -- true
+SELECT * FROM person WHERE tags CONTAINSALL ['one', 'four']; -- false
+SELECT * FROM person WHERE tags ?~ 'four' -- true
+SELECT * FROM person WHERE tags ?~ 'for' -- true
+```
