@@ -1,0 +1,29 @@
+### Content, Merge and Patch
+- CONTENT / REPLACE sets all of the record fields to the fields in the object
+- MERGE overwrites the record fields which are in the specified object
+- PATCH accepts an array of JSON Patch transformations to modify the record...
+```sql
+CREATE event:launch SET name = "SurrealDB launch event";
+UPDATE event:launch SET name = "SurrealDB launch event was great" RETURN DIFF;
+UPDATE role:techlead PATCH [
+  {
+    "op": "add",
+    "path": "/scores/6",
+    "value": 9
+  },
+  {
+    "op": "change",
+    "path": "/name",
+    "value": "@@ -15,8 +15,18 @@\n ch event\n+ was great\n"
+  }
+];
+```
+If you're building a front end app, and you only want to update some fields (without having to specify the whole record content), then you would pass an object and use MERGE...
+```sql
+CREATE person:tobie SET name = 'Tobie', settings.marketing = true, email = 'someemail@surrealdb.com';
+UPDATE person:tobie CONTENT { email: 'somethingelse@surrealdb.com' }; -- THe whole record content will be updated, and only the email field will remain
+UPDATE person:tobie MERGE { email: 'somethingelse@surrealdb.com' }; -- Only the email field will change
+UPDATE person:tobie PATCH [{ op: "replace", path: "/email", value: "test@surrealdb.com" }];
+Specify a record link type in a DEFINE FIELD statement
+---  With path you can add elements to arrays, update elements in the middle of an array, change bits of text using Diff-match-path, and so on.... https://jsonpatch.com/ We support the add, remove, replace, and change operations (change is for diff-match-patching text)...
+```
