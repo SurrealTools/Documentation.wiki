@@ -61,6 +61,8 @@ SELECT friends[*].who.name FROM person:tobie;
 -- or
 SELECT friends.*.who.name FROM person:tobie;
 SELECT friends[WHERE relation = 'brother'].who.name FROM person:tobie;
+
+SELECT email, todos[0].content, todos[0].tag.name FROM user:1;
 ```
 
 ### Time-series records
@@ -86,6 +88,11 @@ SELECT * FROM person:1..1000;
 -- Select all temperature records with IDs between the given range
 SELECT * FROM temperature:['London', '2022-08-29T08:03:39']..['London', '2022-08-29T08:09:31'];
 ```
+### Hide a field
+```sql
+SELECT *, NONE AS email FROM user:1;
+```
+
 ### Live Queries on Aggregate
 You won't ever be able to run aggregate (GROUP BY clauses) on LIVE queries, but you can do it a different/better way... What you will be able to do is create a computed view...
 ```sql
