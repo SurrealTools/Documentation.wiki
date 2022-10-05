@@ -203,3 +203,11 @@ SELECT ->print->file.* FROM printer:1
 ```sql
 SELECT ->(print AS prints)->(file AS files) FROM printer:1 FETCH prints, files;
 ```
+**Question:** Can we make a relation target another relation.As relations are tables like any other, can you do something like (it's a just an example)?
+
+**Answer:**
+```sql
+LET $writing = (RELATE $user -> wrote -> $post);
+LET $approval = (RELATE $user2 -> reviewed -> $writing);
+```
+Yes, you can! This suggestion would be to make the relation a verb, and the other nodes nouns, but you can do what you want really. So ideally you would always have noun -> verb -> noun.
