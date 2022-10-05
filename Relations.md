@@ -1,4 +1,18 @@
 ### Graph Edges
+```sql
+-- Everything is directed in SurrealDB, so an arrow points out to another table, or points in.
+RELATE product:macbook<-purchased<-person:tobie SET when = time::now();
+-- Or...
+RELATE person:tobie->purchased-product:macbook SET when = time::now();
+-- Then you can use the arrows to traverse those edges...
+SELECT ->purchased->product FROM person:tobie;
+-- Or
+SELECT <-purchased<-person FROM product:macbook;
+-- Although you have to always define a direction when inserting an edge, you can use undirected edges when querying
+SELECT <->purchased<->product FROM person:tobie;
+-- This is useful if you don't necessarily know the direction of an edge
+Note: if we have a vertex - edge - vertex then if either vertex is dropped, then the edge will also be dropped.    
+```
 The graph edges (created using RELATE) can have metadata set on them, as they are themselves records. In addition, they can be traversed both ways when querying. So you can follow all edges 'out' or follow all edges 'in' (or both ways too).
 
 Record links on the other hand, only point out...the record that it points to has no idea that it is being linked to.
