@@ -1,5 +1,11 @@
 Querying for a field subset requires Surreal to load full row first internally before plucking out the requested fields.
 
+If you want to pull out a record itself, make sure you are doing... as that will not scan a whole table...
+```sql
+SELECT * FROM person:1;
+-- and not
+SELECT * FROM person WHERE id = person:1;
+```
 ### Pattern Matching
 ```sql
 SELECT * FROM person WHERE name CONTAINS "something"; -- contains
