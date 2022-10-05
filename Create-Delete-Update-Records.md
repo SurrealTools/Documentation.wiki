@@ -7,6 +7,11 @@ UPDATE person:tobie SET skills = [skills:java, skills:go, skills:js];
 -- Update muliple records
 UPDATE person:tobie SET skills[WHERE $this = "Java"] = skills:java;
 ```
+### ON DUPLICATE
+Currently the ON DUPLICATE KEY works only for the record id, so if you did...Then that would work.
+```sql
+insert into test (id, provider, externalId, some) values ('test', 'willhaben', '1', '1') ON DUPLICATE KEY UPDATE some = 'fff';
+```
 ### Content, Merge and Patch
 - CONTENT / REPLACE sets all of the record fields to the fields in the object
 - MERGE overwrites the record fields which are in the specified object
