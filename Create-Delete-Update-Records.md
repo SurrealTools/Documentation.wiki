@@ -107,6 +107,7 @@ SELECT * FROM temperature:['London', '2022-08-29T08:03:39']..['London', '2022-08
 ### Remove a Field
 - NULL adds the field but sets it to null
 - NONE  removes the field completely 
+
 set field to NONE.
 ```sql
 UPDATE <table> set <field> = NONE;
