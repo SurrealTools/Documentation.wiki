@@ -1,0 +1,5 @@
+- When sending multiple queries in the same request, If one query failed then all queries failed.
+
+- I want to stop making so many null and none assertions, so what i propose is that types are non-nullable/none-able by default when types are defined, but that you're able to explicitly choose multiple types (e.g. DEFINE FIELD field ON table TYPE string OR none) instead of asserting (DEFINE FIELD field ON table TYPE string ASSERT $value != NULL). and it's especially worse when you want people to be able to input the string "NULL", since that equals null with the != operator, so you'd have to do this: ASSERT IF ($value == NULL) THEN false ELSE true END to be able to invert the stricter == operator
+
+- Info for table user //Returing ok for non-existing table.
