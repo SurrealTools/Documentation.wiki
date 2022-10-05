@@ -104,4 +104,10 @@ SELECT *, state, state.districts AS districts FROM city;
 ```sql
 SELECT * FROM person WHERE email !== NONE;
 ```
+### select an element from array by index
+You can't do array indexing (yet) on an array itself, but you can on fields, and params...
+```sql
+LET $value = [1,2,3];
+SELECT * FROM $value[1];
+```
 
