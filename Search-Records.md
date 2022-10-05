@@ -64,7 +64,12 @@ SELECT friends[WHERE relation = 'brother'].who.name FROM person:tobie;
 
 SELECT email, todos[0].content, todos[0].tag.name FROM user:1;
 ```
-
+### Id with a number
+```sql
+SELECT * FROM `98d4057080a33f103b26`;
+-- or
+SELECT * FROM type::table('98d4057080a33f103b26');
+```
 ### Time-series records
 ```sql
 -- Create a record with a complex ID using an array
