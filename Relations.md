@@ -147,3 +147,6 @@ SELECT ->knows->person.* FROM person:john;
 or
 SELECT ->knows->(person AS connections) FROM person:john FETCH connections;
 ```
+**Question:** Is there a way to do bi-directional relations? Use case would be friends in a social network– you want both ends of the friendship dropped if it's removed from one side.**
+
+**Answer** I think both ends of the friendship will be dropped automatically.
