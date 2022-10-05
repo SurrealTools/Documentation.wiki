@@ -132,4 +132,14 @@ DEFINE FIELD previous_sales ON metrics TYPE int ASSERT
 ```sql
 DEFINE FIELD total_amount ON TABLE order VALUE net_price + shipping;
 ```
-
+### Linked Fields
+To ensure that the field does not become an embedded object if it doesn't exist...
+```sql
+DEFINE FIELD role ON TABLE person TYPE record (role);
+```
+### Table Events
+```sql
+DEFINE EVENT email ON TABLE user WHEN $before.email != $after.email THEN http::post('https://my-api.com/update', $after);
+DEFINE EVENT email ON TABLE user WHEN $event = "CREATE" AND $after.email THEN http::post('https://my-api.com/created', $after.email);
+DEFINE EVENT email ON TABLE user WHEN $event = "DELETE" AND $before.email THEN http::post('https://my-api.com/deleted', $before.email);
+```
