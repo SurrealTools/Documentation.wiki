@@ -7,7 +7,7 @@ INFO FOR Namespace
 - ns = DEFINE DATABASE .....
 
 ### Database
-``sql
+```sql
 INFO FOR DB
 ```
 - dl = DEFINE LOGIN my_user ON DATABASE PASSWORD '123456';
