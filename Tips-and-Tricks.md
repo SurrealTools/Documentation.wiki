@@ -1,3 +1,8 @@
+### Delete TABLE
+```sql
+DELETE FROM type::table(tbl_page);
+```
+
 ### Delete Records
 Records are not deleted when the field is removed. use 
 ```sql
