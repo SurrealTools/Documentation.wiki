@@ -129,3 +129,7 @@ LET $payment = ( CREATE payment SET amount = 1991040.13 );
 RELATE $account->made_payment->$payment SET created_at = time::now();
 SELECT ->made_payment->(payment WHERE created_at > time::now() - 1d) FROM $account;
 ```
+```sql
+RELATE user:tobie->write->article:surreal SET tags = ['golang', 'rust'], time.written = time::now();
+RELATE person:tobie->purchased->product:macbook SET time.purchased = time::now(), amount = 3000.00, currency = 'USD';
+```
