@@ -133,3 +133,7 @@ SELECT ->made_payment->(payment WHERE created_at > time::now() - 1d) FROM $accou
 RELATE user:tobie->write->article:surreal SET tags = ['golang', 'rust'], time.written = time::now();
 RELATE person:tobie->purchased->product:macbook SET time.purchased = time::now(), amount = 3000.00, currency = 'USD';
 ```
+**Question:**I have a sample data of beverage->soldin->coffeeshop attaching a price to the soldin relationsip. I'm trying to get query.
+```sql
+SELECT name, ->(soldin AS soldin)->(coffeeshop AS shop) from beverage:latte;
+```
