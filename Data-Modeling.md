@@ -35,7 +35,6 @@ SELECT * FROM ⟨123⟩:⟨456⟩;
 The auto-generated IDs are similar to UUIDv6 in that they sort nicely, but are also URL/SQL friendly. So therefore in SurrealDB I can write 
 ```sql
 SELECT * FROM person:dxbebreslfp0er668y7k
-
 ``` 
 without needing to quote the id using backticks or angular brackets... 
 ```sql
@@ -45,6 +44,18 @@ But for flexibility you can create a record with any text for the ID ...
 ```sql
 SELECT * FROM person:⟨this is my record id⟩
 ```
+### Complex Record IDs
+For values locality, one method would be to use complex record IDs. https://surrealdb.com/releases#v1-0-0-beta-7
+
+As an example you could do...
+```sql
+CREATE restaurant:{ country: 'GBR', hash: geo::hash::encode(51.509865, -0.118092) } SET name = "McDonalds";
+```
+And then perform a range query on those records...
+```sql
+SELECT * FROM restaurant:{ country: 'GBR', hash: 'abcde' }..{ country: 'GBR', hash: 'efghi' };
+```
+
 **Ascending Integer Ids**
 
 you can't do ascending integer ids in SurrealDB yet. So you could specify a number, but not have that auto-increment. Maybe something like this would work though
@@ -78,9 +89,8 @@ create thing:float set num = <float> 4.2;
 create thing:decimal set num = <decimal> 4.2;
 [{"time":"453.885µs","status":"OK","result":[{"id":"thing:decimal","num":"4.2"}]}]
 ``` 
-
 ### Future
-The <future> is useful if you are calculating or comparing to something that changes (time::now() for instance).
+The <future> is useful if you are calculating or comparing to something that changes (time::now() for instance). The benefit of <future> values are when you are dealing with dynamically changing data (i.e comparing something to the current time like a countdown, or a specific date in the future, or something like that)... that will ALWAYS have a different result EVERY time it is selected and output. To reiterate, futures are great for constantly changing dynamic values (that are always different regardless of any changes to the record data). Computed fields are actually computed and stored on the record when inserting/updating, and are only ever changed when the record fields that they rely on are updated..
 ```sql
 -- Re-computed every time the data is selected...
 DEFINE FIELD difference ON metrics VALUE <future> { expected_sales - previous_sales };
@@ -94,6 +104,8 @@ DEFINE FIELD difference ON metrics VALUE <future> { expected_sales - previous_sa
 DEFINE FIELD difference ON metrics VALUE <future> { expected_sales - previous_sales };
 ```
 That field will always be computed each time the record is updated, and either of those values are changed...And then that value is stored on the record itself, and not computed each time the record is 'output'.
+
+**Note: Always run UPDATE user (or whatever table name you want) without SET when defining a computed field to a table with records in there, to compute the existing "rows".**
 
 ### Assert/Validation
 -- if it has to be a positive number
