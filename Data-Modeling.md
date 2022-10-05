@@ -273,3 +273,32 @@ DEFINE TABLE average_temperature_by_city_by_hour AS
   GROUP BY city, hour
 ;
 ```
+### Q And A
+**Question:** what's the recommended way to design facebook/reddit style comments in surreal?
+  
+**Answer:** There is definitely flexibility in SurrealDB with regards to how you store your data as a developer. It really depends on how you want to be accessing that data.
+
+1. Do you want to duplicate up data (store text tags on records for example) or do you want to link to a 'tag' record in another table...
+
+2. How many records do you want to pull down to the user interface at once. And how big will your record be? If you have hundreds of comments, it's better to link these out with graph connections (or at the very least record pointers), so that they don't make the primary record absolutely huge.
+
+You could do embedded comments..
+```sql
+CREATE post:surrealdb SET name = 'My new post about SurrealDB', comments = [];
+UPDATE post:surrealDB SET comments += { created_at: time::now(), text: 'Wow this is cool' };
+```
+or record pointers to comments in another table...
+```sql
+CREATE post:surrealdb SET name = 'My new post about SurrealDB', comments = [];
+LET $comment = (CREATE comment SET created_at = time::now(), text = 'Wow this is cool');
+UPDATE post:surrealDB SET comments += $comment;
+```
+or graph connections to comments in another table...
+```sql
+CREATE post:surrealdb SET name = 'My new post about SurrealDB', comments = [];
+LET $comment = (CREATE comment SET text = 'Wow this is cool');
+RELATE $comment->commented_on->post:surrealdb SET time = time::now();
+SELECT ->commented_on->comment.text AS all_comments FROM post:surrealdb;
+```
+
+
