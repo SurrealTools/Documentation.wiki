@@ -3,6 +3,13 @@
 - Any string for an ID (any text or a UUID)
 - Auto-generated IDs (these look like person:dxbebreslfp0er668y7k)
 
+Records IDs appear as strings, but are not stored as strings.However you can also use backticks...
+```sql
+SELECT * FROM `123`;
+OR angle brackets...
+SELECT * FROM ⟨123⟩;
+SELECT * FROM ⟨123⟩:⟨456⟩;
+```
 The auto-generated IDs are similar to UUIDv6 in that they sort nicely, but are also URL/SQL friendly. So therefore in SurrealDB I can write 
 ```sql
 SELECT * FROM person:dxbebreslfp0er668y7k
