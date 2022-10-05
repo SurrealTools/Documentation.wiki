@@ -155,4 +155,27 @@ DEFINE FIELD type ON TABLE car VALUE 'car';
 DEFINE FIELD type ON TABLE bike VALUE 'bike';
 SELECT vehicles[WHERE type = 'car'] FROM person;
 ```
+**Question:** How do you select an item that contains an object in an array that contains a value that equals something.
+  
+```sql
+SELECT * FROM word
+  WHERE
+    history.*.name -- this is an array so we need to use an operator which works for arrays of values...
+    CONTAINS 'Wordie'; -- where the name field is exactly 'Wordie' case sensitive
+  
+  OR
+  
+  SELECT * FROM word
+  WERE
+    history.*.name -- this is an array so we need to use an operator which works for arrays of values...
+    ?~ 'wordie'; -- where any name field fuzzy matches 'wordie'
+  
+  OR
+  SELECT * FROM word
+  WERE
+    history.*.name -- this is an array so we need to use an operator which works for arrays of values...
+    ?= /^(?i)wordie$/; -- where any name field equals a regular expression (case insensitive)
+  
+  SELECT *, history[WHERE name = 'Wordie'] FROM word; -- This will retrieve all words, but will filter the 'history' to only matching objects...
+ ```
 
