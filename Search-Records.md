@@ -185,4 +185,13 @@ SELECT * FROM word
   
   SELECT *, history[WHERE name = 'Wordie'] FROM word; -- This will retrieve all words, but will filter the 'history' to only matching objects...
  ```
+**Question:** When making queries like SELECT * FROM table; is there an easy way to remove the table name from the id table:id -> id?
+
+**Answer:** A new function coming in v1.0.0-beta.8 
+```sql
+-- This will return 'person'
+SElECT * FROM meta::tb(person:tobie);
+-- This will return 'tobie'
+SElECT * FROM meta::id(person:tobie);
+```
 
