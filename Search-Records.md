@@ -74,3 +74,16 @@ INSERT INTO post {
 };
 ```
 
+### Fetch a nested record link 
+I have 3 tables: country, state and city. I want to 'select * from city fetch state', but also want to fetch the country from the state.
+```sql
+-- fetching multiple fields
+SELECT * FROM city FETCH state, country;
+-- or fetching further, from the fetched field
+SELECT * FROM city FETCH state, state.districts
+-- or using the select clause instead
+SELECT *, state.*, country.* FROM city;
+-- or fetching further in more nested records
+SELECT *, state, state.districts AS districts FROM city;
+```
+
