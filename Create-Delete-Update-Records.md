@@ -150,10 +150,12 @@ SELECT * FROM temperature:['London', '2022-08-29T08:03:39']..['London', '2022-08
 set field to NONE.
 ```sql
 UPDATE <table> set <field> = NONE;
+UPDATE user SET user.something = NONE;
 
-In SCHEMAFULL MODE we can also use... (Only for root fields)
+In SCHEMAFULL MODE we can also use... 
 
 REMOVE FIELD <field> on <Table>
+REMOVE FIELD name.something ON user;
 UPDATE <table>
 ```
 OR use UPdat Path
