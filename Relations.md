@@ -72,6 +72,7 @@ FETCH
   sensor, reading
 ```
 ### UnRelate records
+A RELATE statement just creates a record in a table (and a few other fancy things), so you should just be able to delete the record that is created!
 ```sql
 DELETE interested_in WHERE in.username = 'user_male' AND out = gender:female
 ```
