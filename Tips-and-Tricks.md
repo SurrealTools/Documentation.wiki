@@ -33,6 +33,6 @@ SELECT * FROM $friend;
 **Note:** if you paste multiple lines in one go they will be sent in a single context.
 
 ### IF Statement
-If allows 1 "value" in each block. 
+IF statement allows only one "value" in each block. 
 ### LET Statement
-A LET-Statement is not of type "value". We can't reassign.
+LET-Statement is not of type "value". We can't reassign.
