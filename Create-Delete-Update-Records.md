@@ -151,7 +151,7 @@ set field to NONE.
 ```sql
 UPDATE <table> set <field> = NONE;
 
-In SCHEMAFULL MODE we can also use
+In SCHEMAFULL MODE we can also use... (Only for root fields)
 
 REMOVE FIELD <field> on <Table>
 UPDATE <table>
