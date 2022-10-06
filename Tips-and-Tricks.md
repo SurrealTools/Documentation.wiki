@@ -39,3 +39,10 @@ LET-Statement is not of type "value". We can't reassign.
 
 ### PARALLEL Keyword
 https://discord.com/channels/902568124350599239/1027200888311386282 
+
+### Format Date
+```sql
+CREATE date SET timestamp = string::join('-','2022','10','05');
+-- Or format it as a string (nightly / 1.0.0-beta.9)
+CREATE date SET timestamp = time::format('2022-10-05', '%Y-%m-%d');
+```
