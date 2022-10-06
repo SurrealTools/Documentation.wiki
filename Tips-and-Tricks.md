@@ -41,6 +41,9 @@ LET-Statement is not of type "value". We can't reassign.
 https://discord.com/channels/902568124350599239/1027200888311386282 
 
 ### Format Date
+When a value is defined in SurrealQL (and that value matches a date or time value according to the ISO-88601 format), then the value is stored as a full datetime in the system.
+
+So therefore 2022-05-30 and 2022-05-30T12:30:00+00:00 will already be parsed as a datetime in SurrealDB.
 ```sql
 CREATE date SET timestamp = string::join('-','2022','10','05');
 -- Or format it as a string (nightly / 1.0.0-beta.9)
