@@ -46,3 +46,5 @@ CREATE date SET timestamp = string::join('-','2022','10','05');
 -- Or format it as a string (nightly / 1.0.0-beta.9)
 CREATE date SET timestamp = time::format('2022-10-05', '%Y-%m-%d');
 ```
+### Client Lib URL
+The url needs to be the url of the instance/endpoint with /rpc at the end. So http://surrealdb.fly.dev/rpc You don't need to use ws://  at the moment as the JavaScript/Deno library converts http to ws automatically.
