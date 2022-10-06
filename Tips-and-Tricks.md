@@ -17,3 +17,17 @@ https://httptoolkit.tech/blog/cache-your-cors/
 It could be related to RocksDB compaction or max_open_files. There has also been some talk over on rocksdb that the default options are bad and can lead to OOM https://github.com/facebook/rocksdb/issues/4112
 But afaik Surrealdb does currently not currently expose rocksdb options, so idk if there's an easy fix.
 It may help to set the environment variable MALLOC_ARENA_MAX=2 according to that thread though.
+
+### SurQL Client
+If using the command-line SQL client, then each line (technically each block) is essentially a separate context and variables only persist for that duration.
+
+So this works:
+```sql
+LET $friend = (CREATE person SET name = 'Jaime'); SELECT * FROM $friend;
+```
+But this doesn't if entered as separate lines:
+```sql
+LET $friend = (CREATE person SET name = 'Jaime');
+SELECT * FROM $friend;
+```
+**Note:** if you paste multiple lines in one go they will be sent in a single context.
