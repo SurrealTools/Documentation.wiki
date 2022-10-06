@@ -155,7 +155,17 @@ let people = await surreal.query("SELECT * FROM article WHERE status INSIDE $sta
   status: ["live", "draft"],
 });
 ```
-
+### Select without From
+```sql
+RETURN users:983fjka98434.*
+-- Return something explicitly
+RETURN person:jaime.brother.name;
+-- Return something more complex
+RETURN {
+    tobie: person:tobie.name,
+    jaime: person:jaime.name,
+};
+```
 ### Q and A
 **Question:** How can I see how many cars does the person have without adding a vehicleType to Car and Bike tables? is something like this possible? select vehicle from person where (type vehicle == car) ??
   
