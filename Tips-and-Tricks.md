@@ -36,3 +36,6 @@ SELECT * FROM $friend;
 IF statement allows only one "value" in each block. 
 ### LET Statement
 LET-Statement is not of type "value". We can't reassign.
+
+### PARALLEL Keyword
+https://discord.com/channels/902568124350599239/1027200888311386282 
