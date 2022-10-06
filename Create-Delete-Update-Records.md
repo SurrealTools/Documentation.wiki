@@ -174,3 +174,12 @@ UPDATE user:test SET recomendedVideos = <future> { (SELECT id FROM video) };
 ```sql
 UPDATE superhero:batman SET canfly = (canfly == false) ?;
 ```
+
+### Create If Record NOT Exists
+```sql
+LET $person = (SELECT * FROM person:doesntexist LIMIT 1);
+
+IF $person == NONE THEN
+  (CREATE person)
+END;
+```
