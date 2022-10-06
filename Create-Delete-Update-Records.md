@@ -155,7 +155,7 @@ UPDATE user SET user.something = NONE;
 In SCHEMAFULL MODE we can also use... 
 
 REMOVE FIELD <field> on <Table>
-REMOVE FIELD name.something ON user;
+REMOVE FIELD name.something ON user; -- Wrap field with backticks If it doesn't work
 UPDATE <table>
 ```
 OR use UPdat Path
