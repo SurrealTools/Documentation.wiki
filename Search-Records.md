@@ -159,6 +159,14 @@ let people = await surreal.query("SELECT * FROM article WHERE status INSIDE $sta
   status: ["live", "draft"],
 });
 ```
+### Fetch
+FETCH only fetches full records - you can't select specific fields. You would need to use subqueries if you want to select specific fields...
+```sql
+SELECT *, (SELECT id, username FROM $parent.createdBy) AS createdBy FROM gigs;
+```
+
+
+
 ### Select without From
 ```sql
 RETURN users:983fjka98434.*
