@@ -49,6 +49,10 @@ SELECT * FROM ["one", "two", "three"] ?~ "THree"; -- true
 -- But it wil also match
 SELECT * FROM ["one", "two", "three"] ?~ "THr"; -- true
 SELECT * FROM ["one", "two", "three"] ?= /^(?i)Three$/; -- true
+
+SELECT * FROM user WHERE email = /(.*)@gmail.com/;
+-- Using fuzzy matching
+SELECT * FROM user WHERE email ~ 'gmail.com';
 ```
 - ?= operator check that ANY item in the array is equal to...
 - ^ part of the regex matches the start of the string
