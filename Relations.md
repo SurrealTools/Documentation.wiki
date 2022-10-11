@@ -75,6 +75,13 @@ FETCH
 A RELATE statement just creates a record in a table (and a few other fancy things), so you should just be able to delete the record that is created!
 ```sql
 DELETE interested_in WHERE in.username = 'user_male' AND out = gender:female
+-- This will search the whole 'friend' table
+-- and filter based on the 'in' and 'out' fields
+DELETE friend WHERE in = user:1 AND out=user:foo
+-- This will iterate just the edges of the 'user:1'
+-- record, filtering based on the 'out' field.
+-- Therefore it's much more efficient
+DELETE FROM user:1->friend WHERE out = user:foo;
 ```
 ```sql
 LET $from = type::thing($baseTbl, $baseId);
