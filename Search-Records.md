@@ -20,6 +20,12 @@ To select a subset of fields using dot notation (or any notation) from related r
 ```sql
 SELECT  name, (SELECT id, name FROM $parent.friends) AS friends FROM person;
 ```
+### Fetch partial records
+FETCH replaces any Record ID at the specified path, with the full contents of that Record ID. If you want to select only parts of that record id, then you can do that with...
+```sql
+SELECT *, crew.id, crew.name, crew.certifications.*.name FROM ships FETCH crew, crew.certifications;
+```
+
 ### Pattern Matching
 ```sql
 SELECT * FROM person WHERE name CONTAINS "something"; -- contains
