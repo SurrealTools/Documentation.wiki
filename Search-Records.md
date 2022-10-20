@@ -25,6 +25,10 @@ FETCH replaces any Record ID at the specified path, with the full contents of th
 ```sql
 SELECT *, crew.id, crew.name, crew.certifications.*.name FROM ships FETCH crew, crew.certifications;
 ```
+FETCH is not required if you are specifying the path.name field to retrieve...
+```sql
+SELECT *, path.name AS path FROM folder;
+```
 
 ### Pattern Matching
 ```sql
