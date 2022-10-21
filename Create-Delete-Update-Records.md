@@ -184,4 +184,8 @@ LET $person = (SELECT * FROM person:doesntexist LIMIT 1);
 IF $person == NONE THEN
   (CREATE person)
 END;
+### ```
+### Batch CREATE from json array
+```sql
+INSERT INTO todos ( SELECT * FROM http::get('https://jsonplaceholder.typicode.com/todos') );
 ```
