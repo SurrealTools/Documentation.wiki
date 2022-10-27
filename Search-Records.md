@@ -20,6 +20,16 @@ To select a subset of fields using dot notation (or any notation) from related r
 ```sql
 SELECT  name, (SELECT id, name FROM $parent.friends) AS friends FROM person;
 ```
+### Select Id only
+```sql
+SELECT *, meta::id(id) AS id, meta::id(thing) AS thing FROM table;
+
+-- This will return 'person'
+SElECT * FROM meta::tb(person:tobie);
+-- This will return 'tobie'
+SElECT * FROM meta::id(person:tobie);
+```
+
 ### Fetch partial records
 FETCH replaces any Record ID at the specified path, with the full contents of that Record ID. If you want to select only parts of that record id, then you can do that with...
 ```sql
