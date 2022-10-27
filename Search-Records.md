@@ -29,6 +29,21 @@ SElECT * FROM meta::tb(person:tobie);
 -- This will return 'tobie'
 SElECT * FROM meta::id(person:tobie);
 ```
+### Filters on an array of objects with a relation member
+```sql
+SELECT friends[WHERE relation = 'brother'].who.name FROM person:tobie;
+```
+### Filter on an array of primitives
+```sql
+CREATE temp:dataset SET data = [
+    "a",
+    "b",
+    "c",
+    "invalid",
+    "invalid"
+];
+SELECT data[WHERE $this != "invalid"] FROM temp:dataset;
+```
 
 ### Fetch partial records
 FETCH replaces any Record ID at the specified path, with the full contents of that Record ID. If you want to select only parts of that record id, then you can do that with...
