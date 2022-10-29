@@ -54,6 +54,11 @@ FETCH is not required if you are specifying the path.name field to retrieve...
 ```sql
 SELECT *, path.name AS path FROM folder;
 ```
+```sql
+-- 1. Select more than 1 field!
+-- 2. Ensure you alias the `age > 18` to a field name!
+SELECT * FROM (SELECT *, age > 18 AS adult FROM user) WHERE adult = true;
+```
 
 ### Pattern Matching
 ```sql
