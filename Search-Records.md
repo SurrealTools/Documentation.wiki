@@ -31,7 +31,8 @@ SElECT * FROM meta::id(person:tobie);
 ```
 ### Refer Parent in Subquery
 ```sql
-(SELECT * FROM rune WHERE weapon == $parent.weapon.id) AS runes
+-- Use the parent instance's field in a subquery
+SELECT *, (SELECT * FROM events WHERE host == $parent.id) AS self_hosted FROM user;
 ```
 
 ### Filters on an array of objects with a relation member
