@@ -29,6 +29,11 @@ SElECT * FROM meta::tb(person:tobie);
 -- This will return 'tobie'
 SElECT * FROM meta::id(person:tobie);
 ```
+### Refer Parent in Subquery
+```sql
+(SELECT * FROM rune WHERE weapon == $parent.weapon.id) AS runes
+```
+
 ### Filters on an array of objects with a relation member
 ```sql
 SELECT friends[WHERE relation = 'brother'].who.name FROM person:tobie;
