@@ -38,6 +38,16 @@ SELECT *, (SELECT * FROM events WHERE host == $parent.id) AS self_hosted FROM us
 ### Filters on an array of objects with a relation member
 ```sql
 SELECT friends[WHERE relation = 'brother'].who.name FROM person:tobie;
+
+-- `files` is an array, so you need to use CONTAINS as `disk_id` will be an array of disk_id
+SELECT id FROM invoices WHERE files.disk_id CONTAINS 'something';
+-- `files` is an array, so you can use an array filter to filter the array, using $this to refer to each item
+SELECT id FROM invoices WHERE files[WHERE $this.disk_id = 'something'];
+-- you can also just write it with a `?` instead of a `WHERE` keyword
+SELECT id FROM invoices WHERE files[? $this.disk_id = 'something'];
+-- ----------
+-- If you wanted to check whether any `files.disk_id` contains a particular string, and not equals, then you would HAVE to use the array filter..
+SELECT id FROM invoices WHERE files[WHERE $this.disk_id CONTAINS 'something'];
 ```
 ### Filter on an array of primitives
 ```sql
