@@ -40,6 +40,17 @@ IF user:test.id THEN
 ELSE
   false
 END;
+
+let $user_id = 124123;
+let $form = "WOW";
+let $sex= 124123;
+let $looking_for = 124123;
+
+IF (SELECT id FROM type::thing('user', $user_id) LIMIT 1) THEN
+  (CREATE type::thing('user', $user_id) SET form = $form, sex = $sex, looking_for = $looking_for)
+ELSE
+  (UPDATE type::thing('user', $user_id) SET form = $form, sex = $sex, looking_for = $looking_for)
+END;
 ```
 
 
