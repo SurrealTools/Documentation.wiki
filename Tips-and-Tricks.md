@@ -34,6 +34,15 @@ SELECT * FROM $friend;
 
 ### IF Statement
 IF statement allows only one "value" in each block. 
+```sql
+IF user:test.id THEN
+  true
+ELSE
+  false
+END;
+```
+
+
 ### LET Statement
 LET-Statement is not of type "value". We can't reassign.
 
