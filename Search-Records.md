@@ -20,6 +20,13 @@ To select a subset of fields using dot notation (or any notation) from related r
 ```sql
 SELECT  name, (SELECT id, name FROM $parent.friends) AS friends FROM person;
 ```
+
+### Retrieve the last element in an array of each property
+```sql
+--- $ refers to the last element in an array
+SELECT *, sports[$] as sports FROM person
+```
+
 ### Select Id only
 ```sql
 SELECT *, meta::id(id) AS id, meta::id(thing) AS thing FROM table;
