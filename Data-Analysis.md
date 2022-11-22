@@ -1,5 +1,9 @@
 ### COUNT Function
 The count() function has a couple of different uses...
+Sub query count
+```sql
+SELECT * FROM count((SELECT * FROM person WHERE name > "Jack" ORDER BY id)) > 9;
+```
 1. The first is to aggregate data in a GROUP BY clause...
 ```sql
 SELECT count() AS total FROM user GROUP BY ALL;
