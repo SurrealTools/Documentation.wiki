@@ -1,6 +1,6 @@
 ### COUNT Function
 The count() function has a couple of different uses...
-Sub query count
+### Sub query count
 ```sql
 SELECT * FROM count((SELECT * FROM person WHERE name > "Jack" ORDER BY id)) > 9;
 ```
