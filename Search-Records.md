@@ -67,7 +67,10 @@ CREATE temp:dataset SET data = [
 ];
 SELECT data[WHERE $this != "invalid"] FROM temp:dataset;
 ```
-
+### Elvis operator
+```sql
+SELECT "a: " + (a || "nothing") FROM thing
+```
 ### Fetch partial records
 FETCH replaces any Record ID at the specified path, with the full contents of that Record ID. If you want to select only parts of that record id, then you can do that with...
 ```sql
