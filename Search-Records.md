@@ -238,6 +238,7 @@ SELECT *, (SELECT id, username FROM $parent.createdBy) AS createdBy FROM gigs;
 RETURN users:983fjka98434.*
 -- Return something explicitly
 RETURN person:jaime.brother.name;
+RETURN person:tobie.*;
 -- Return something more complex
 RETURN {
     tobie: person:tobie.name,
