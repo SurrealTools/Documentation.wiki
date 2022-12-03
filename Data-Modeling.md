@@ -332,6 +332,10 @@ LET $comment = (CREATE comment SET text = 'Wow this is cool');
 RELATE $comment->commented_on->post:surrealdb SET time = time::now();
 SELECT ->commented_on->comment.text AS all_comments FROM post:surrealdb;
 ```
-
-
+### Check if the $value is set or not.
+```sql
+DEFINE TABLE tbl SCHEMALESS;
+DEFINE FIELD alpha ON tbl TYPE bool VALUE $value ?? true;
+DEFINE FIELD beta ON tbl TYPE bool VALUE $value ?? false;
+```
 
