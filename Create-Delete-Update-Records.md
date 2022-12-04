@@ -21,7 +21,6 @@ CREATE user SET username = "abc", company = (SELECT id FROM company LIMIT 1); --
 ```sql
 UPDATE person:tobie SET name = "Tobie" RETURN DIFF;
 ```
-
 ### Update Array Fields
 If the field you are updating is already an array, then you can just += "item" to go into the array.If the field doesn't exist, and you want to create an array, then += ["item"] can be used.
 ```sql
@@ -100,6 +99,11 @@ Delete all records.
     DELETE $thing
     DELETE FROM $thing RETURN $before.name
 ```
+### Delete multiple records
+```sql
+delete person where [person:archi, person:aman] ?~ id
+```
+
 Records are not deleted when the field is removed. use 
 ```sql
 REMOVE <field> on <table>
