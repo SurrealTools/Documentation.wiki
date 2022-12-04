@@ -36,6 +36,11 @@ SElECT * FROM meta::tb(person:tobie);
 -- This will return 'tobie'
 SElECT * FROM meta::id(person:tobie);
 ```
+### Query Complex Id
+Ids are always represented as strings, but on the nightly version you can query the complex parts of an id.
+```sql
+SELECT id.key FROM config:{ section: 'test', key: 'one' };
+```
 ### Refer Parent in Subquery
 ```sql
 -- Use the parent instance's field in a subquery
