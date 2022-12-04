@@ -88,6 +88,12 @@ LET $from = type::thing($baseTbl, $baseId);
 LET $with = type::thing($otherTbl, $otherId);
 RELATE $from->relation->$with;
 ```
+### Add a graph edge between specific users and developers
+```sql
+LET $from = (SELECT users FROM company:surrealdb);
+LET $devs = (SELECT * FROM user WHERE tags CONTAINS 'developer');
+RELATE $from->like->$devs UNIQUE SET time.connected = time::now();
+```
 ### Q and A
 Quick question regarding graph and RELATE statement. Assume CONTENT is properties on the edge. Is the edge bidirectional? Also, can I filter results based on CONTENT in the edge?
 https://github.com/orgs/surrealdb/discussions/167#discussioncomment-3732624
