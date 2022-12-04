@@ -93,6 +93,20 @@ RELATE $from->relation->$with;
 LET $from = (SELECT users FROM company:surrealdb);
 LET $devs = (SELECT * FROM user WHERE tags CONTAINS 'developer');
 RELATE $from->like->$devs UNIQUE SET time.connected = time::now();
+
+``` just to clarify...[1,2,3] -> knows -> [4,5,6] will create edges...
+
+1 -> knows -> 4
+1 -> knows -> 5
+1 -> knows -> 6
+
+2 -> knows -> 4
+2 -> knows -> 5
+2 -> knows -> 6
+
+3 -> knows -> 4
+3 -> knows -> 5
+3 -> knows -> 6
 ```
 ### Q and A
 Quick question regarding graph and RELATE statement. Assume CONTENT is properties on the edge. Is the edge bidirectional? Also, can I filter results based on CONTENT in the edge?
