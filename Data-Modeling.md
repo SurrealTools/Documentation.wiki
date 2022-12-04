@@ -20,7 +20,15 @@ SurrealDB Record IDs support:
 - Arrays: person:['London', '2022-09-01']
 - Objects: person:{ city: 'London', date: '2022-09-01' }
 - Auto-generated IDs (these look like person:dxbebreslfp0er668y7k)
+```sql
+-- Use an array as the id
+UPDATE config:[$section, $key] SET value = $value;
+-- Use an object as the id
+UPDATE config:{ section: $section, key: $key } SET value = $value;
 
+Then to select an item...
+SELECT * FROM config:{ section: $section, key: $key };
+```
 The default ID is better for URL paths, and easier to write in queries.
 
 Although SurrealDB does parse and store UUIDs as a separate type, for record IDs they are treated as strings, and sorted accordingly with other strings.
