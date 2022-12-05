@@ -194,6 +194,13 @@ DEFINE FIELD slug ON TABLE feature TYPE string
     END
 ;
 ```
+### Required Field
+NULL is a specific value which is empty, but which is set.
+NONE is a value which does not exist. It effectively removes a field (or checks if a field is not set).
+There will actually be some changes coming with regards to SCHEMAFULL tables and required fields, but for the moment you can...
+```sql 
+DEFINE FIELD title ON story TYPE string ASSERT $value IS NOT NONE;
+```
 ### Future
 The <future> is useful if you are calculating or comparing to something that changes (time::now() for instance). The benefit of <future> values are when you are dealing with dynamically changing data (i.e comparing something to the current time like a countdown, or a specific date in the future, or something like that)... that will ALWAYS have a different result EVERY time it is selected and output. To reiterate, futures are great for constantly changing dynamic values (that are always different regardless of any changes to the record data). Computed fields are actually computed and stored on the record when inserting/updating, and are only ever changed when the record fields that they rely on are updated..
 ```sql
