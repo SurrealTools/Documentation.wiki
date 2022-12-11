@@ -5,3 +5,8 @@ Because the 1970-1-1 is a thursday. This is just how it is implemented. As UnixT
 ```sql
 time::floor(date - 3d, 1w) + 3d
 ```
+### meta::id
+```sql
+SELECT * FROM meta::id(person:tobie);
+SELECT meta::id(id) FROM person:tobie;
+```
