@@ -18,6 +18,8 @@ It could be related to RocksDB compaction or max_open_files. There has also been
 But afaik Surrealdb does currently not currently expose rocksdb options, so idk if there's an easy fix.
 It may help to set the environment variable MALLOC_ARENA_MAX=2 according to that thread though.
 
+https://docs.rs/rocksdb/latest/rocksdb/struct.Options.html#method.set_max_open_files
+
 ### SurQL Client
 If using the command-line SQL client, then each line (technically each block) is essentially a separate context and variables only persist for that duration.
 
@@ -52,7 +54,6 @@ ELSE
   (UPDATE type::thing('user', $user_id) SET form = $form, sex = $sex, looking_for = $looking_for)
 END;
 ```
-
 
 ### LET Statement
 LET-Statement is not of type "value". We can't reassign.
