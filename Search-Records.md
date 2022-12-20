@@ -46,6 +46,14 @@ SELECT id.key FROM config:{ section: 'test', key: 'one' };
 -- Use the parent instance's field in a subquery
 SELECT *, (SELECT * FROM events WHERE host == $parent.id) AS self_hosted FROM user;
 ```
+### ORDER BY Expressions
+In SurrealDB you do need to add the field in the SELECT expression, in order to be able to ORDER BY that field.
+```sql
+CREATE person:1 SET test = [32, 46, 58, 31];
+CREATE person:2 SET test = [55, 66];
+CREATE person:3 SET test = [55, 66, 44];
+SELECT id, count(test) AS total FROM person ORDER BY total;
+```
 
 ### Filters on an array of objects with a relation member
 ```sql
