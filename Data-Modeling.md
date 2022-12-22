@@ -320,6 +320,17 @@ DEFINE TABLE average_temperature_by_city_by_hour AS
   GROUP BY city, hour
 ;
 ```
+### Rename a field
+There isn't an ability to 'rename' fields. However, if you remove a field definition, and define another field, it does not alter any records. You can choose to update all records by doing something like the following...
+```sql
+REMOVE FIELD userid ON user TYPE string;
+DEFINE FIELD username ON user TYPE string;
+-- This will remove the userid field on all documents (in schemafull mode), and add a username field.
+UPDATE user;
+ -- This will copy the contents of the userid field into the username field, and remove the userid field (in schemafull mode).
+UPDATE user SET username = userid;
+```
+
 ### Q And A
 **Question:** what's the recommended way to design facebook/reddit style comments in surreal?
   
