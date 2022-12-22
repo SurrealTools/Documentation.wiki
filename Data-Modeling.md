@@ -1,7 +1,7 @@
 ### SCHEMAFULL mode
 When in SCHEMAFULL mode you need to define EVERY field...
 ```sql
- DEFINE TABLE person SCHEMAFULL;
+DEFINE TABLE person SCHEMAFULL;
 DEFINE FIELD info ON person TYPE object;
 DEFINE FIELD info.hello ON person TYPE number;
 
