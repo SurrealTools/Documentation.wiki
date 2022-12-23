@@ -290,6 +290,12 @@ DEFINE EVENT my_notification ON TABLE user WHEN $event = "UPDATE" THEN http::pos
     }
 }
 ```
+### DEFINE TABLE AS
+You can't use subqueries in DEFINE TABLE ... AS ...  statements.
+A view or foreign table in SurrealDB can only select from other tables. However, you can select from multiple tables at once.
+```sql
+DEFINE TABLE lifeforms AS SELECT * FROM person, dog, cat;
+```
 ### DEFINE TABLE @name DROP
 - Basically, the DROP keyword configures a table to ignore all writes. 
 - It's useful if you have many high-frequency readings (CPU/temperature), and you actually just need to aggregate this data together in a streaming/rolling manner. 
