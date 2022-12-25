@@ -32,8 +32,6 @@ SELECT * FROM config:{ section: $section, key: $key };
 The default ID is better for URL paths, and easier to write in queries.
 
 Although SurrealDB does parse and store UUIDs as a separate type, for record IDs they are treated as strings, and sorted accordingly with other strings.
-```sql
-
 Record IDs are sorted, so you could use complex record IDs to ensure that new records (writes) always sit next to each other on the storage engine. Because of that, it is likely that the write throughput will be better when writing almost sequential ids (in a single node) - depending on your specific scenario.
 
 Records IDs appear as strings, but are not stored as strings.However you can also use backticks...
