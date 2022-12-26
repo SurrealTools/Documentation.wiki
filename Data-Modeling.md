@@ -334,7 +334,10 @@ UPDATE user;
  -- This will copy the contents of the userid field into the username field, and remove the userid field (in schemafull mode).
 UPDATE user SET username = userid;
 ```
-
+### Authenticated User Id as default value
+```sql
+DEFINE FIELD user ON test TYPE record(user) VALUE $session.sd;
+```
 ### Q And A
 **Question:** what's the recommended way to design facebook/reddit style comments in surreal?
   
