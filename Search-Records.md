@@ -36,10 +36,43 @@ SElECT * FROM meta::tb(person:tobie);
 -- This will return 'tobie'
 SElECT * FROM meta::id(person:tobie);
 ```
+### Moving averages with view
+```sql
+-- Define a table as a view which aggregates data from the reading table
+DEFINE TABLE temperatures_by_month AS
+  SELECT
+    count() AS total,
+    time::month(recorded_at) AS month,
+    math::mean(temperature) AS average_temp
+  FROM reading
+  GROUP BY city
+;
+
+-- Add a new temperature reading with some basic attributes
+CREATE reading SET
+  temperature = 27.4,
+  recorded_at = time::now(),
+  city = 'London',
+  location = (-0.118092, 51.509865)
+;
+```
+
+
 ### Query Complex Id
 Ids are always represented as strings, but on the nightly version you can query the complex parts of an id.
 ```sql
-SELECT id.key FROM config:{ section: 'test', key: 'one' };
+-- With an array
+CREATE person:['tobie@surrealdb.com'] SET name = 'Tobie';
+-- Or with an object
+CREATE person:{ email: 'tobie@surrealdb.com' } SET name = 'Tobie';
+
+You can then do...
+
+- With an array, like above
+SELECT id[0] FROM person WHERE name = 'Tobie';
+-- Or with an object, like above
+SELECT id.email FROM person WHERE name = 'Tobie';
+
 ```
 ### Refer Parent in Subquery
 ```sql
