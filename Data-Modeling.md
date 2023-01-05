@@ -156,8 +156,22 @@ SurrealDB, the record pointers point directly to a record. There is no table loo
 DEFINE EVENT author ON TABLE book WHEN true THEN (UPDATE $after.author SET books += $this);
 ```
 ### Number Format
-SurrealDB currently defaults non-integers to decimals not floats:
+In SurrealDB <float> values are 64-but floating point numbers, with a fixed amount of precision. <decimal> values do not have a fixed precision level, and therefore can store an arbitrary level of decimal places. This means that they don't lose precision...
+SurrealDB currently defaults non-integers to decimals not floats: whats the min and max of float
+min = -1.7976931348623157E+308f64
+max = 1.7976931348623157E+308
+
+The <number> type can basically be an <int>, <float>, or <decimal> (but not a string). However only in the way it displays in JSON does it appear as a string. With SurrealQL and with the new binary protocol (will be in 1.0.0-beta.9 and the new Rust client), this is a Decimal.
 ```sql
+SELECT * FROM <float> 13.5719384719384719385639856394139476937756394756;
+-- returns 13.571938471938473
+SELECT * FROM <decimal> 13.5719384719384719385639856394139476937756394756;
+-- returns 13.5719384719384719385639856394139476937756394756
+SELECT * FROM <float> 0.3 + <float> 0.3 + <float> 0.3 + <float> 0.1;
+-- returns 1.0000000000000002
+SELECT * FROM 0.3 + 0.3 + 0.3 + 0.1;
+-- returns 1.0 (because they are decimals by default)
+
 create thing:float set num = <float> 4.2;
 [{"time":"543.52µs","status":"OK","result":[{"id":"thing:float","num":4.2}]}]
 create thing:decimal set num = <decimal> 4.2;
