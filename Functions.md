@@ -10,3 +10,8 @@ time::floor(date - 3d, 1w) + 3d
 SELECT * FROM meta::id(person:tobie);
 SELECT meta::id(id) FROM person:tobie;
 ```
+### type::point() function
+The type::point() function expects 2 arguments (both floats).
+If you pass 1 argument, then it returns a NULL value.
+If you pass 2 arguments, then it converts each of them into a .
+When converting null to a it is 0.0.
