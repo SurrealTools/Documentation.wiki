@@ -18,3 +18,8 @@ DEFINE FIELD location ON TABLE restaurant TYPE geometry(multipolygon, collection
 LET $me = (-0.118092, 51.509865);
 SELECT * FROM restaurant WHERE geo::distance(location, $me) < 1000; -- location is less than 1km away
 ```
+### type::point() function
+1. The type::point() function expects 2 arguments (both floats).
+2. If you pass 1 argument, then it returns a NULL value.
+3. If you pass 2 arguments, then it converts each of them into a <float>.
+4. When converting null to a <float> it is 0.0.
