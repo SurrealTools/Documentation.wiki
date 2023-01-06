@@ -5,3 +5,8 @@ There isn't any duration unit for months, because a month can be a variable leng
 ```sql
 SELECT math::sum(amount) AS balance FROM payment WHERE userID=$userID AND date < (time::now() - 4w) GROUP BY amount
 ```
+### Generate a time from values
+```sql
+SELECT * FROM time::format("2021-11-01T08:30:17+00:00", "%Y-%m-%d");
+-- "2021-11-01"
+```
