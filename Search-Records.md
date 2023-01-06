@@ -343,4 +343,12 @@ SElECT * FROM meta::id(person:tobie);
 ```sql
 SELECT *, string::slice(date, 1, 10) AS date FROM schedule
 ```
+**Question:** How do you limit results returned from a FETCH?
+
+Currently you could do something like the following...
+```sql
+SELECT *, (SELECT ->posts.* FROM $parent LIMIT 3) FROM user:1;
+```
+
+
 
