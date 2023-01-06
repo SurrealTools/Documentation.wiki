@@ -23,3 +23,10 @@ SELECT * FROM restaurant WHERE geo::distance(location, $me) < 1000; -- location 
 2. If you pass 1 argument, then it returns a NULL value.
 3. If you pass 2 arguments, then it converts each of them into a <float>.
 4. When converting null to a <float> it is 0.0.
+
+### Distance Between two points
+``sql
+let $p1 = (select geo.coordinates from point:1 LIMIT 1); -- we only want 1 result
+let $p2 = (select geo.coordinates from point:2 LIMIT 1); -- we only want 1 result
+RETURN geo::distance($p1, $p2);
+```
