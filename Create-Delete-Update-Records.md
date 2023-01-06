@@ -39,6 +39,16 @@ insert into test (id, provider, externalId, some) values ('test', 'willhaben', '
 - CONTENT / REPLACE sets all of the record fields to the fields in the object
 - MERGE overwrites the record fields which are in the specified object
 - PATCH accepts an array of JSON Patch transformations to modify the record...
+PATCH accepts an array of https://jsonpatch.com/ commands, although we have slight differences.
+1. You can send an Add operation
+2. You can send a Remove operation
+3. You can send a Replace operation
+4. You can send a Change operation
+You can see a set of patches if you run...
+```sql
+UPDATE $thing SET something = false, scores = [80, 90, 100] RETURN DIFF;
+```
+
 ```sql
 CREATE event:launch SET name = "SurrealDB launch event";
 UPDATE event:launch SET name = "SurrealDB launch event was great" RETURN DIFF;
