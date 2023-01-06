@@ -57,7 +57,6 @@ CREATE reading SET
 ;
 ```
 
-
 ### Query Complex Id
 Ids are always represented as strings, but on the nightly version you can query the complex parts of an id.
 ```sql
@@ -72,7 +71,6 @@ You can then do...
 SELECT id[0] FROM person WHERE name = 'Tobie';
 -- Or with an object, like above
 SELECT id.email FROM person WHERE name = 'Tobie';
-
 ```
 ### Refer Parent in Subquery
 ```sql
@@ -86,6 +84,12 @@ CREATE person:1 SET test = [32, 46, 58, 31];
 CREATE person:2 SET test = [55, 66];
 CREATE person:3 SET test = [55, 66, 44];
 SELECT id, count(test) AS total FROM person ORDER BY total;
+```
+### Select (and try to filter) on multiple items in an array
+when you select (and try to filter) on multiple items in an array (tags.*.value), then you are actually comparing an array of values, and must therefore use an operator which searches within an array...
+```sql
+SELECT * FROM article WHERE tags.*.value CONTAINS '';
+
 ```
 
 ### Filters on an array of objects with a relation member
