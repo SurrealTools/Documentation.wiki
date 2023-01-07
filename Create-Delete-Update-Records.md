@@ -203,3 +203,15 @@ END;
 ```sql
 INSERT INTO todos ( SELECT * FROM http::get('https://jsonplaceholder.typicode.com/todos') );
 ```
+### Auto-incrementing grouped integers
+```sql
+BEGIN;
+-- Set the date
+LET $date = "2022-10-05";
+-- Increase the counter
+LET $counter = (UPDATE counter:[$date] SET value += 1);
+-- Create the event
+CREATE event:[$date, $counter.value];
+-- Commit all changes
+COMMIT;
+```
