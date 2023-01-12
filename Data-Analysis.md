@@ -7,6 +7,9 @@ SELECT * FROM count((SELECT * FROM person WHERE name > "Jack" ORDER BY id)) > 9;
 1. The first is to aggregate data in a GROUP BY clause...
 ```sql
 SELECT count() AS total FROM user GROUP BY ALL;
+SELECT count() FROM user GROUP BY count;
+-- and after 1.0.0-beta.9 you will be able to do
+SELECT count() FROM user GROUP ALL;
 ```
 2. The second is to count the total number of array values within a single record...
 ```sql
