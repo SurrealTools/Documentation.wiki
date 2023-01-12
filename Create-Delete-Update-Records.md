@@ -215,3 +215,7 @@ CREATE event:[$date, $counter.value];
 -- Commit all changes
 COMMIT;
 ```
+### Create nested records
+```sql
+CREATE A CONTENT { some_b: [(CREATE B {...})] };
+```
