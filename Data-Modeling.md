@@ -11,6 +11,18 @@ CREATE person:me CONTENT {
     }
 };
 ```
+### FLEXIBLE fields on SCHEMAFULL tables
+This allows you to have a field which can accept any nested data (perhaps unknown data such as log information):
+```sql
+DEFINE TABLE person SCHEMAFULL;
+DEFINE FIELD info ON person TYPE object FLEXIBLE;
+
+CREATE person:me CONTENT {
+    info: {
+        hello: 123
+    }
+};
+```
 
 ### IDs in Surreal
 SurrealDB Record IDs support:
