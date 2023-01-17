@@ -262,7 +262,7 @@ You can't do array indexing (yet) on an array itself, but you can on fields, and
 LET $value = [1,2,3];
 SELECT * FROM $value[1];
 ```
-### Separate Parameters from query
+### Separate Parameters from query with Javascript client
 We can use params...
 ```sql
 LET $name = "Zafar"
@@ -275,6 +275,9 @@ let people = await surreal.query("SELECT * FROM article WHERE status INSIDE $sta
   status: ["live", "draft"],
 });
 ```
+### Sending a query with variable in HTTP request
+You send them as query parameters in the URL.
+
 ### Fetch
 FETCH only fetches full records - you can't select specific fields. You would need to use subqueries if you want to select specific fields...
 ```sql
