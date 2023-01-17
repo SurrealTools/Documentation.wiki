@@ -38,7 +38,7 @@ db.signin({
 });
 ```
 
-Then finally, the record that is returned in the SIGNUP or SIGNIN clause can be used in other queries, once authenticated...
+Then finally, the record that is returned in the SIGNUP or SIGNIN clause can be used in other queries, once authenticated. The root sign in doesn't return anything. The other sign in options; scope, namespace and database do indeed return a JWT.
 ```sql
 SELECT * FROM browsing_history WHERE user = $auth.id;
 SELECT * FROM programming_language WHERE name IN $auth.tags;
