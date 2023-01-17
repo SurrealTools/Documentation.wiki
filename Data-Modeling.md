@@ -26,6 +26,7 @@ CREATE person:me CONTENT {
 
 ### IDs in Surreal
 SurrealDB Record IDs support:
+- UUIDv7 as default UUID type
 - Integers: person:1, person:1000
 - Strings: person:test, person: 5349b4ddd2781d08c09890f3
 - Complex strings: person:⟨fb2cd733-eec4-4354-b070-3aba18c2a67a⟩ (can also use backticks
