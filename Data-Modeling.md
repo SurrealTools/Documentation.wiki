@@ -300,6 +300,7 @@ DEFINE FIELD score ON TABLE user VALUE $value OR $before OR 1 ASSERT $after >= $
 DEFINE EVENT email ON TABLE user WHEN $before.email != $after.email THEN http::post('https://my-api.com/update', $after);
 DEFINE EVENT email ON TABLE user WHEN $event = "CREATE" AND $after.email THEN http::post('https://my-api.com/created', $after.email);
 DEFINE EVENT email ON TABLE user WHEN $event = "DELETE" AND $before.email THEN http::post('https://my-api.com/deleted', $before.email);
+DEFINE EVENT event_for_field ON TABLE demo WHEN $before.field != $after.field THEN (...)
 ```
 ```sql
 DEFINE EVENT my_notification ON TABLE user WHEN $event = "UPDATE" THEN http::post('https://my-remote-endpoint.com', { action: $event, data: $this });
