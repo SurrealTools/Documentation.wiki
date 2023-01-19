@@ -59,14 +59,14 @@ Relations are bi-directional, and allow single, single-to-many, or many-to-many 
 - There is a reference added to the edge record (pointing to the end record).
 - There is a reference added to the end record.
 
-Record links similar in the sense that they enable you to reference foreign values. However, RELATE is more robust as you can have an edge with its own properties and do more complex queries. Record links are easier to work with IMO as you can embed them directly into your models but they don't offer as much capabilities. The heuristics I use:
+Record links are similar in the sense that they enable you to reference foreign values. However, RELATE is more robust as you can have an edge with its own properties and do more complex queries. Record links are easier to work with IMO as you can embed them directly into your models but they don't offer as much capabilities. The heuristics I use:
 - Use record links for simple direct relationships
 - Use Relate for handling more complex scenarios, especially when I'm interested in the properties of the edges themselves, e.g when working with geo-data.
 
 The oversimplified idea of RELATE   is:  This(Noun)->does(verb)->that(Noun), and the reverse would be That<-does<-This. 
 
+Select Tobie's purchased products that were purchased by people who purchased within the last 3 weeks
 ```sql
--- Select Tobie's purchased products that were purchased by people who purchased within the last 3 weeks
 SELECT ->purchased->product<-purchased<-person->purchased[WHERE created_at > time::now() - 3w]->product as puchased_products_within_last_3_weeks FROM person:tobie;
 ```
 Response
