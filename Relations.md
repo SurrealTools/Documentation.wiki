@@ -36,18 +36,7 @@ The graph edges (created using RELATE) can have metadata set on them, as they ar
 
 Record links on the other hand, only point out...the record that it points to has no idea that it is being linked to.
 
-We do have plans to create record link constraints (so when adding a record pointer link between records, it gets added to the record, and can then update the foreign record), but it doesn't do that yet.
-
-Relations are bi-directional, and allow single, single-to-many, or many-to-many relationships. However they do have more overhead because of this...
-
-- There is a reference added to the start record.
-- There is a node record added (the edge).
-- There is a reference added to the edge record (pointing to the start record).
-- There is a reference added to the edge record (pointing to the end record).
-- There is a reference added to the end record.
-
-But it depends on how you want to be able to query the data later.
-On another note, we have a new feature on our roadmap.
+We do have plans to create record link constraints (so when adding a record pointer link between records, it gets added to the record, and can then update the foreign record), but it doesn't do that yet. 
 ```sql
 DEFINE LINKS BETWEEN user ON TABLE email (REJECT UPDATE, REJECT DELETE) AND emails ON TABLE user (REJECT UPDATE, REJECT DELETE);
 /*
@@ -60,6 +49,51 @@ WHEN user IS DELETED
     -> DELETE emails.* WHERE user
     -> PREVENT
 */
+```
+
+Relations are bi-directional, and allow single, single-to-many, or many-to-many relationships. However they do have more overhead because of this...
+
+- There is a reference added to the start record.
+- There is a node record added (the edge).
+- There is a reference added to the edge record (pointing to the start record).
+- There is a reference added to the edge record (pointing to the end record).
+- There is a reference added to the end record.
+
+Record links similar in the sense that they enable you to reference foreign values. However, RELATE is more robust as you can have an edge with its own properties and do more complex queries. Record links are easier to work with IMO as you can embed them directly into your models but they don't offer as much capabilities. The heuristics I use:
+- Use record links for simple direct relationships
+- Use Relate for handling more complex scenarios, especially when I'm interested in the properties of the edges themselves, e.g when working with geo-data.
+
+The oversimplified idea of RELATE   is:  This(Noun)->does(verb)->that(Noun), and the reverse would be That<-does<-This. 
+
+```sql
+-- Select Tobie's purchased products that were purchased by people who purchased within the last 3 weeks
+SELECT ->purchased->product<-purchased<-person->purchased[WHERE created_at > time::now() - 3w]->product as puchased_products_within_last_3_weeks FROM person:tobie;
+```
+Response
+```json
+{ 
+   "id": "person:tobie", 
+    "puchased_products_within_last_3_weeks": ["product:1", "product:20", ...]
+}
+```
+And if you fetch i.e (FETCH  puchased_products_within_last_3_weeks), it loads the reference foreign values:
+```sql
+SELECT ->purchased->product<-purchased<-person->purchased[WHERE created_at > time::now() - 3w]->product as puchased_products_within_last_3_weeks FROM person:tobie FETCH puchased_products_within_last_3_weeks;
+```
+Response
+```json
+{ 
+   "id": "person:tobie", 
+    "puchased_products_within_last_3_weeks": [ 
+                     {id: "product:1", name: "Apple" }, 
+                     {id: "product:20", name: "PS5"}, 
+                     ...
+                   ]
+}
+```
+Select Tobie's purchased products that were purchased by Jamie within the last 3 weeks.
+```sql
+SELECT ->purchased->product<-purchased<-person[WHERE id = "person:jamie"]->purchased[WHERE created_at > time::now() - 3w]->product as puchased_products_within_last_3_weeks FROM person:tobie;
 ```
 ### Filter graph edge
 
