@@ -79,6 +79,11 @@ Response
 And if you fetch i.e (FETCH  puchased_products_within_last_3_weeks), it loads the reference foreign values:
 ```sql
 SELECT ->purchased->product<-purchased<-person->purchased[WHERE created_at > time::now() - 3w]->product as puchased_products_within_last_3_weeks FROM person:tobie FETCH puchased_products_within_last_3_weeks;
+
+or without fetch
+SELECT ->purchased->product<-purchased<-person->purchased[WHERE created_at > time::now() - 3w]->product.* as puchased_products_within_last_3_weeks FROM person:tobie FETCH puchased_products_within_last_3_weeks;
+
+
 ```
 Response
 ```json
