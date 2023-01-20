@@ -65,7 +65,14 @@ Record links are similar in the sense that they enable you to reference foreign 
 
 The oversimplified idea of RELATE   is:  This(Noun)->does(verb)->that(Noun), and the reverse would be That<-does<-This. 
 
-Select Tobie's purchased products that were purchased by people who purchased within the last 3 weeks
+Select Tobie's purchased products that were purchased by people who purchased within the last 3 weeks.
+or
+Find any products purchased in the last 3 weeks by anyone who bought the same products that Tobie did.
+
+You start with Tobie record, as stated in the FROM clause...
+-> purchased -> product : this gives you Tobie's products...
+<- purchased <- person : this gives you all people who bought the same products...
+-> purchased[? created_at > time::now() - 3w] -> product : gives you products purchased by any of these people in last 3 weeks.
 ```sql
 SELECT ->purchased->product<-purchased<-person->purchased[WHERE created_at > time::now() - 3w]->product as puchased_products_within_last_3_weeks FROM person:tobie;
 ```
