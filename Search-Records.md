@@ -20,7 +20,12 @@ To select a subset of fields using dot notation (or any notation) from related r
 ```sql
 SELECT  name, (SELECT id, name FROM $parent.friends) AS friends FROM person;
 ```
-
+### Sub-Queries
+* Select more than 1 field!
+* Ensure you alias the `age > 18` to a field name!
+```sql
+SELECT * FROM (SELECT *, age > 18 AS adult FROM user) WHERE adult = true;
+```
 ### Retrieve the last element in an array of each property
 ```sql
 --- $ refers to the last element in an array
