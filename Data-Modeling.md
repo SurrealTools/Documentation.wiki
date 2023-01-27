@@ -366,8 +366,17 @@ UPDATE user SET username = userid;
 ```sql
 DEFINE FIELD id ON TABLE profile PERMISSIONS NONE;
 ```
-
-
+### Remove a field
+SCHEMAFULL table:
+```sql
+REMOVE FIELD bar ON TABLE test;
+UPDATE test; -- This will remove the 'bar' field, because it is no longer defined
+```
+SCHEMALESS table:
+```sql
+REMOVE FIELD bar ON TABLE test;
+UPDATE test SET bar = NONE; -- You have to specifically delete the field, because in a schemaless table the field can still exists, even though the field definition has been removed
+```
 ### Authenticated User Id as default value
 ```sql
 DEFINE FIELD user ON test TYPE record(user) VALUE $session.sd;
