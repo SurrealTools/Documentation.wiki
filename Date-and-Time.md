@@ -15,6 +15,8 @@ SELECT * FROM time::format("2021-11-01T08:30:17+00:00", "%Y-%m-%d");
 ```sql
 DEFINE FIELD dob ON user TYPE datetime
 DEFINE FIELD age ON user VALUE (duration::years(time::now() - dob))
+--- Future value
+DEFINE FIELD age ON test TYPE any VALUE <future> { duration::years(time::now() - dob) }
 
 create user set dob = <datetime>"1987-09-12"
 ```
