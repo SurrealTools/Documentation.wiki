@@ -41,6 +41,13 @@ SElECT * FROM meta::tb(person:tobie);
 -- This will return 'tobie'
 SElECT * FROM meta::id(person:tobie);
 ```
+### select fields from a graph part
+```sql
+SELECT
+  id, name, slug, description, isPrivate, categories, createdAt, updatedAt, createdBy.id, createdBy.username, <-joined<-user.id AS team.id, <-joined<-user.username AS team.username
+FROM module
+```
+
 ### Moving averages with view
 ```sql
 -- Define a table as a view which aggregates data from the reading table
