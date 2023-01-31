@@ -84,6 +84,12 @@ SELECT id[0] FROM person WHERE name = 'Tobie';
 -- Or with an object, like above
 SELECT id.email FROM person WHERE name = 'Tobie';
 ```
+### Function with SELECT
+```sql
+CREATE data:2 CONTENT { pi: 3 };
+SELECT * from data WHERE  function() { return this.pi % 2 } > 1;
+SELECT *, function() { return this.pi % 2 } as mod from data:1;
+```
 ### Refer Parent in Subquery
 ```sql
 -- Use the parent instance's field in a subquery
