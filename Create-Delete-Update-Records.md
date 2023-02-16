@@ -29,6 +29,10 @@ UPDATE person:tobie SET skills[0] = skills:java;
 UPDATE person:tobie SET skills = [skills:java, skills:go, skills:js];
 -- Update muliple records
 UPDATE person:tobie SET skills[WHERE $this = "Java"] = skills:java;
+or
+UPDATE a:1 SET items -= (SELECT id FROM $parent.items WHERE foo == "bar1");
+or
+UPDATE a:1 SET items -= items[WHERE foo == "bar1"];
 ```
 ### ON DUPLICATE
 Currently the ON DUPLICATE KEY works only for the record id, so if you did...Then that would work.
