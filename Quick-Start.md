@@ -1,6 +1,7 @@
 ### Start Server
 ```shell
 surreal start --log trace --user root --pass root file:/Users/nationtech/SurrealDB
+surreal start --log debug --user root --pass root file:C:/Users/path/to/db
 ```
 ### StartSurrealDB with SSl/TLS
 
