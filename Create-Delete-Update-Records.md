@@ -1,3 +1,22 @@
+### Multiple Statements
+```sql
+LET $first = 'Tobie';
+LET $last = 'Morgan Hitchcock';
+LET $birthday = '2022-06-22';
+
+CREATE person SET data = {
+
+    LET $person = SELECT * FROM person WHERE [first, last, birthday] = [$first, $last, $birthday];
+
+    RETURN IF $person[0].id THEN
+        $person[0]
+    ELSE
+        CREATE person SET first = $first, last = $last, birthday = $birthday;
+    END;
+
+};
+```
+
 ### Create UUID
 ```sql
 CREATE type::thing('person', rand::uuid()) SET name = 'Tobie';
