@@ -23,28 +23,6 @@ SELECT * FROM $friend;
 ```
 **Note:** if you paste multiple lines in one go they will be sent in a single context.
 
-### IF Statement
-```sql
-IF user:test.id THEN
-  true
-ELSE
-  false
-END;
-
-let $user_id = 124123;
-let $form = "WOW";
-let $sex= 124123;
-let $looking_for = 124123;
-
-IF (SELECT id FROM type::thing('user', $user_id) LIMIT 1) THEN
-  (CREATE type::thing('user', $user_id) SET form = $form, sex = $sex, looking_for = $looking_for)
-ELSE
-  (UPDATE type::thing('user', $user_id) SET form = $form, sex = $sex, looking_for = $looking_for)
-END;
-```
-
-### LET Statement
-LET-Statement is not of type "value". We can't reassign.
 
 ### PARALLEL Keyword
 https://discord.com/channels/902568124350599239/1027200888311386282 
