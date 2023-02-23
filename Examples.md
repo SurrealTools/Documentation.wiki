@@ -20,3 +20,9 @@ DEFINE FIELD managers ON TABLE organisation VALUE <future> {
   );
 };
 ```
+```sql
+SELECT {
+    LET $data = SELECT title FROM $parent.song_book_id;
+    RETURN $data[0].title;
+} AS song_book_title FROM songs;
+```
