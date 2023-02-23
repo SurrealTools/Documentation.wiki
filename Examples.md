@@ -10,3 +10,13 @@ UPDATE $user SET cart += {
 };
 SELECT * FROM array::flatten($user.cart) FETCH product;
 ```
+```sql
+DEFINE FIELD managers ON TABLE organisation VALUE <future> {
+  LET $id = master_organisation;
+  LET $inherited = SELECT managers FROM organisation WHERE id IN [$id];
+  return array::union(
+    $inherited[0].managers || [], 
+    manager_roles || []
+  );
+};
+```
