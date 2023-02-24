@@ -1,3 +1,6 @@
+### Configure argon2
+There isn't a way to configure argon2. Currently it is Argon2i, Version13, with a 4096 memory cost, and a 3 time cost.
+
 ### Cache CORS request
 https://httptoolkit.tech/blog/cache-your-cors/
 
