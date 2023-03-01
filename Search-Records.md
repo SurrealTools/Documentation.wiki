@@ -31,6 +31,11 @@ SELECT * FROM (SELECT *, age > 18 AS adult FROM user) WHERE adult = true;
 --- $ refers to the last element in an array
 SELECT *, sports[$] as sports FROM person
 ```
+### Dynamic Table
+```sql
+LET $table = "users"
+SELECT * from type::table($table);
+```
 
 ### Select Id only
 ```sql
