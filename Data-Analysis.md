@@ -1,6 +1,7 @@
 ### COUNT Function
 The count() function has a couple of different uses...
 ### Sub query count
+SELECT * FROM count((SELECT * FROM entries)) is way faster then SELECT count() AS total FROM user GROUP BY ALL;
 ```sql
 SELECT * FROM count((SELECT * FROM person WHERE name > "Jack" ORDER BY id)) > 9;
 ```
