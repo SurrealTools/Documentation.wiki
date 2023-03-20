@@ -20,6 +20,12 @@ To select a subset of fields using dot notation (or any notation) from related r
 ```sql
 SELECT  name, (SELECT id, name FROM $parent.friends) AS friends FROM person;
 ```
+### Exclude a field
+```sql
+SELECT *, NONE AS field FROM posts
+```
+
+
 ### Sub-Queries
 * Select more than 1 field!
 * Ensure you alias the `age > 18` to a field name!
