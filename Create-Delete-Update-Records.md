@@ -25,7 +25,8 @@ CREATE person:uuid();
 CREATE person:ulid();
 -- This will be a random id (the default)
 CREATE person:rand();
-
+```
+```sql
 CREATE type::thing('person', rand::uuid()) SET name = 'Tobie';
 -- person:⟨e67c9462-dd16-48c8-a920-819d1c89f6dd⟩
 ```
