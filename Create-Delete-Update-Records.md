@@ -54,6 +54,9 @@ If the field you are updating is already an array, then you can just += "item" t
 What is currently not possible, is the ability to delete a array value at an index. There is no concept of REMOVE in SurrealDB. We don't plan on adding the REMOVE keyword in, as SurrealDB works differently to OrientDB and ArcadeDB in how it processes records. However alternative ways of removing an item from an array by positional index is something we want to add.
 
 The easier initial way of implementing this would be to add an array::remove function.
+```sql
+UPDATE person:test SET tags = array::remove(tags, 2);
+```
 
 ```sql
 UPDATE person:test SET tags[1] = "something new";
