@@ -24,8 +24,10 @@ SELECT  name, (SELECT id, name FROM $parent.friends) AS friends FROM person;
 ```sql
 SELECT *, NONE AS field FROM posts
 ```
-
-
+### Flattened query results
+```sql
+SELECT VALUE name FROM user
+```
 ### Sub-Queries
 * Select more than 1 field!
 * Ensure you alias the `age > 18` to a field name!
