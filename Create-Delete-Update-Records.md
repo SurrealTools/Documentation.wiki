@@ -59,13 +59,11 @@ UPDATE person:test SET tags = array::remove(tags, 2);
 ```
 ### Array Operator
 1. The behaviour of += is going to change so that it operates like a regular push, adding the value to the array.
-1. The behaviour of -= is going to stay the same, so that it only removes the first matching element.
-1. A new operator +?= is going to be added, which will only add an item to the array if it does not already exist.
-1. Arrays will no longer behave like sets. In the future, we will add a new type <set> for arrays with unique items only.
+2. The behaviour of -= is going to stay the same, so that it only removes the first matching element.
+3. A new operator +?= is going to be added, which will only add an item to the array if it does not already exist. array::add() for adding an item to an array, only if it does not already exist.
+4. Arrays will no longer behave like sets. In the future, we will add a new type <set> for arrays with unique items only.
 
 The reason we need to support the unique add functionality is to support the adding of Record IDs to an array in schemaless mode, and ensuring that the values are unique. When running in schema mode, we can use <set> types in the future, but we still need to keep this functionality.
-
-array::add() for adding an item to an array, only if it does not already exist.
 
 ```sql
 UPDATE person:test SET tags[1] = "something new";
