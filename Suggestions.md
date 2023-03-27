@@ -6,3 +6,13 @@
 
 ### Params For /SQL endpoint
 There is not currently a way to send params to the sql endpoint. Most of the client libraries use the WebSockets. The /sql endpoint is designed more for sending single queries and testing. 
+
+### Missing Features
+
+* Start <recordID> or After <recordID> clause for cursor based pagination.
+* For loop.
+* Cancel transaction in IF.
+* Link statement for automatically updating removing linked records.
+* Prostgres like Comment command.
+* <SET> data type for records links.
+
