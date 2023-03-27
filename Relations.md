@@ -107,8 +107,17 @@ Select Tobie's purchased products that were purchased by Jamie within the last 3
 ```sql
 SELECT ->purchased->product<-purchased<-person[WHERE id = "person:jamie"]->purchased[WHERE created_at > time::now() - 3w]->product as puchased_products_within_last_3_weeks FROM person:tobie;
 ```
+### Select Any relation
+The question mark basically means any type of relation so for example 
+```sql
+SELECT ->likes->(? as rel) FROM user;
+```
+could capture both of these:
+```sql
+SELECT ->likes->product FROM user;
+SELECT ->likes->picture FROM user;
+```
 ### Filter graph edge
-
 ```sql 
 SELECT
   ->connected->(sensor WHERE type = "fridge")->emit->(reading AS reading)
