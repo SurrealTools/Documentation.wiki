@@ -41,3 +41,17 @@ CREATE date SET timestamp = time::format('2022-10-05', '%Y-%m-%d');
 ```
 ### Client Lib URL
 The url needs to be the url of the instance/endpoint with /rpc at the end. So http://surrealdb.fly.dev/rpc You don't need to use ws://  at the moment as the JavaScript/Deno library converts http to ws automatically.
+
+### Reference Element
+For CREATE you'd use * to reference the element. However, for SELECT you have to use the index or $ for last element.
+```sql
+BEGIN TRANSACTION;
+LET $project = (create project);
+CREATE account SET project = $project[*].id; // creates the account.project with the id of the project just created.
+COMMIT TRANSACTION;
+
+BEGIN TRANSACTION;
+LET $projectList = (select * from project);
+CREATE account SET project = $projectList[$].id; // creates the account.project with last project id in the select list.
+COMMIT TRANSACTION;
+```
