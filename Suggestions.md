@@ -13,6 +13,13 @@ There is not currently a way to send params to the sql endpoint. Most of the cli
 * For loop.
 * Cancel transaction in IF.
 * Link statement for automatically updating removing linked records.
+```sql
+DEFINE LINKS BETWEEN 
+  user ON email (REJECT UPDATE, REJECT DELETE) 
+  AND 
+  emails ON user (REJECT UPDATE, REJECT DELETE)
+;
+```
 * Prostgres like Comment command.
 * <SET> data type for records links.
 
