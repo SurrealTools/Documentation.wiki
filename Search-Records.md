@@ -60,7 +60,10 @@ SELECT
   id, name, slug, description, isPrivate, categories, createdAt, updatedAt, createdBy.id, createdBy.username, <-joined<-user.id AS team.id, <-joined<-user.username AS team.username
 FROM module
 ```
-
+### Faster than using WHERE clause
+```sql
+SELECT * FROM person:1, person:2, person:3
+```
 ### Moving averages with view
 ```sql
 -- Define a table as a view which aggregates data from the reading table
