@@ -149,6 +149,19 @@ The /key/:table/:id creates a new record with a specific id in that table..
 ```sql
 CREATE movie SET name = 'Star Wars', director = (CREATE director SET name = 'George Lucas');
 ```
+### UPDATE with ORDER BY and LIMIT
+```sql
+UPDATE
+    (SELECT
+        VALUE id
+        FROM queue
+        WHERE scheduled_at < time::now() AND locked_at = null
+        ORDER BY priority, created_at
+        LIMIT 1
+    )
+    SET locked_at = time::now()
+;
+```
 ### Delete Records
 Delete all records.
 ```sql
