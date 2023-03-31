@@ -22,3 +22,9 @@ DEFINE FIELD age ON test TYPE any VALUE <future> { duration::years(time::now() -
 
 create user set dob = <datetime>"1987-09-12"
 ```
+### Add durations to timestamps
+```sql
+RETURN time::now() + 3d;
+-- or
+RETURN time::now() + 1h30m;
+```
