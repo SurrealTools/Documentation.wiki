@@ -163,8 +163,18 @@ UPDATE
 ;
 ```
 ### Delete Records
-Delete all records.
+
 ```sql
+-- Deleting a Record directly
+DELETE user:test;
+DELETE FROM user:test;
+-- Using a WHERE clause for a single Record ID (not very optimal)
+DELETE user WHERE id = user:test;
+DELETE FROM user WHERE id = user:test;
+-- Using a WHERE clause for a single Record ID stored in a string (not very optimal)
+DELETE user WHERE id = 'user:test';
+DELETE FROM user WHERE id = 'user:test';
+-- Delete all records.
     DELETE FROM $thing
     or
     DELETE $thing
