@@ -1,6 +1,6 @@
 ### Data Types
 ```sql
-Any,
+    Any,
 	Array,
 	Bool,
 	Bytes,
