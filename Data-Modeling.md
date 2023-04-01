@@ -1,3 +1,20 @@
+### Data Types
+```sql
+Any,
+	Array,
+	Bool,
+	Bytes,
+	Datetime,
+	Decimal,
+	Duration,
+	Float,
+	Int,
+	Number,
+	Object,
+	String,
+	Record(Vec<Table>),
+	Geometry(Vec<String>),
+```
 ### SCHEMAFULL mode
 When in SCHEMAFULL mode you need to define EVERY field...
 ```sql
