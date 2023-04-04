@@ -54,7 +54,7 @@ UPDATE person:tobie SET name = "Tobie" RETURN DIFF;
 UPDATE todo SET items = items[WHERE uuid != 1680543626709959];
 UPDATE todo SET items -= (SELECT * FROM $parent.items WHERE uuid = 1680543626709959);
 UPDATE todo SET items = array::remove(items, $index)
-
+```
 ### Update Array Fields
 If the field you are updating is already an array, then you can just += "item" to go into the array.If the field doesn't exist, and you want to create an array, then += ["item"] can be used.
 
