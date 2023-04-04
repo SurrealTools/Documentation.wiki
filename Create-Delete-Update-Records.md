@@ -50,8 +50,9 @@ UPDATE person:tobie SET name = "Tobie" RETURN DIFF;
 ```
 ### Remove a specific object from an array
 ```sql
--- Fastest method
+-- First Method is the Fastest
 UPDATE todo SET items = items[WHERE uuid != 1680543626709959];
+
 UPDATE todo SET items -= (SELECT * FROM $parent.items WHERE uuid = 1680543626709959);
 UPDATE todo SET items = array::remove(items, $index)
 ```
