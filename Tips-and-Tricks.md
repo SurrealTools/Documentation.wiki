@@ -55,3 +55,14 @@ LET $projectList = (select * from project);
 CREATE account SET project = $projectList[$].id; // creates the account.project with last project id in the select list.
 COMMIT TRANSACTION;
 ```
+
+### Static content server into the standalone SurrealDB
+Add the following code to src/net/mod.rs
+```rust
+use warp::Filter;
+
+#[allow(opaque_hidden_inferred_bound)]
+pub fn config() -> impl Filter<Extract = impl warp::Reply, Error = warp::Rejection> + Clone {
+    warp::path("static").and(warp::get()).and(warp::fs::dir("static"))
+}
+```
