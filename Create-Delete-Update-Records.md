@@ -298,3 +298,7 @@ COMMIT;
 ```sql
 CREATE A CONTENT { some_b: [(CREATE B {...})] };
 ```
+### Update & Return field from Relation
+```sql
+UPDATE product:1 SET sold=true RETURN id,name,->by->user.username as username;
+```
