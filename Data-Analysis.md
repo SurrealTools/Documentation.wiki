@@ -11,6 +11,7 @@ SELECT count() AS total FROM user GROUP BY ALL;
 SELECT count() FROM user GROUP BY count;
 -- and after 1.0.0-beta.9 you will be able to do
 SELECT count() FROM user GROUP ALL;
+SELECT count(age > 35) FROM [{ age: 33 }, { age: 45 }, { age: 39 }] GROUP ALL;
 ```
 2. The second is to count the total number of array values within a single record...
 ```sql
