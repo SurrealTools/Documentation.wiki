@@ -91,3 +91,4 @@ There is no $parent in blocks. The block doesn't need a $parent because it is in
 
 ### LET Statement
 LET-Statement is not of type "value". We can't reassign.
+Both when you define or redefine a variable, the query must be prefixed by LET.
