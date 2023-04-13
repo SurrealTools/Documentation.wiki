@@ -1,5 +1,5 @@
 ### Warning
-Use CREATE person CONTENT syntax. Set syntax has issues($input not available)
+Use CREATE person CONTENT syntax. Set syntax has issues($input variable is not available to array fields for SET clauses)
 
 ### Escaped Characters
 SurrealDb only support \b, \f, \n, \r, \t characters within strings, and allow any other unicode character using the format \u123456 (except for a surrogate code points, U+D800 to U+DFFF which are reserved for use by UTF-18). Any other control character must be escaped. This is so that strings can be output to JSON correctly without issue,
