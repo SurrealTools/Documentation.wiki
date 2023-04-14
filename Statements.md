@@ -91,3 +91,5 @@ There is no $parent in blocks. The block doesn't need a $parent because it is in
 
 ### LET Statement
 LET-Statement is not of type "value". We can't reassign.
+
+Variables defined within blocks are not available outside of those blocks. This is similar to blocks in Rust or JavaScript. Effectively the variable is available to sub blocks, but not available to parent blocks.
