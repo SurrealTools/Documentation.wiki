@@ -26,3 +26,39 @@ SELECT {
     RETURN $data[0].title;
 } AS song_book_title FROM songs;
 ```
+### Custom Function
+```sql
+DEFINE FUNCTION fn::achieve(
+    $user: record(user),
+    $achievement: record(achievement)
+) {
+    LET $result = IF $auth.username != $user.name THEN
+        RETURN "Not authorized to add achievement for other acount than your.";
+    ELSE IF array::len((SELECT VALUE time FROM achieve WHERE in = $user AND out = $achievement)) > 0 THEN
+        RETURN "You already achieve this achievement.";
+    ELSE {
+        RELATE $user->achieve->$achievement SET time = time::now();
+        RETURN "Achievement added with success";
+    }
+    END;
+    RETURN $result;
+};
+```
+or even simpler:
+```sql
+DEFINE FUNCTION fn::achieve(
+    $user: record(user),
+    $achievement: record(achievement)
+) {
+    RETURN IF $auth.username != $user.name THEN
+        RETURN "Not authorized to add achievement for other acount than your.";
+    ELSE IF array::len((SELECT VALUE time FROM achieve WHERE in = $user AND out = $achievement)) > 0 THEN
+        RETURN "You already achieve this achievement.";
+    ELSE {
+        RELATE $user->achieve->$achievement SET time = time::now();
+        RETURN "Achievement added with success";
+    }
+    END;
+};
+```
+
