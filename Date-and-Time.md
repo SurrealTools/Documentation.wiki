@@ -28,3 +28,26 @@ RETURN time::now() + 3d;
 -- or
 RETURN time::now() + 1h30m;
 ```
+### Examples
+1. The createdAt field will be updated, each time the record is updated. To stop this from happening you need to check whether the value is already set or not, and only set it if it isn't...
+```sql
+-- Check if there was a $before value, effectively making this field write-once, and then readonly.
+-- Also we don't need an ASSERT clause, because we never allow a user-supplied value to be inserted.
+DEFINE FIELD createdAt ON class TYPE datetime VALUE $before OR time::now();
+```
+2. The updatedAt field will be updated on every record modification. So you don't need the DEFINE EVENT clause. The following field will ensure that the field is updated every time...
+``sql
+-- We don't need an ASSERT clause, because we never allow a user-supplied value to be inserted.
+DEFINE FIELD updatedAt ON class TYPE datetime VALUE time::now();
+
+```
+3. What you are doing with the DEFINE EVENT clause is updating the current record whenever the current record is updated. This event modifies the record, meaning that the record is actually updated. This will therefore in-turn mean that the event is run in a never-ending loop, as it updates itself, and initiates a new event to update itself. This is therefore causing a 'too much depth' error! 
+
+(my application has to permit importing data from external sources, so they should be settable on insert instead of using the defaults)
+```sql
+DEFINE FIELD createdAt ON class TYPE datetime VALUE $value OR $before OR time::now() ASSERT $value != NONE;
+DEFINE FIELD updatedAt ON class TYPE datetime VALUE $value OR time::now() ASSERT $value != NONE;
+```
+
+
+
