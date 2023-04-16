@@ -24,4 +24,5 @@ DEFINE LINKS BETWEEN
 * <SET> data type for records links.
 * Sore table record count in table meta data
 * EXPORT CLI command must export record fields with default values. UPDATE "table" must not be required.
+TWO INFO FOR TABLE statements and Two select statements in same query.
 
