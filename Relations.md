@@ -294,3 +294,9 @@ LET $writing = (RELATE $user -> wrote -> $post);
 LET $approval = (RELATE $user2 -> reviewed -> $writing);
 ```
 Yes, you can! This suggestion would be to make the relation a verb, and the other nodes nouns, but you can do what you want really. So ideally you would always have noun -> verb -> noun.
+
+**Question**
+is it possible to have multiple possible field types? For example, if I wanted the out field on a relation table to be either an article record or a comment record, is there a syntax to denote that?
+```sql
+DEFINE FIELD out ON relation_table TYPE record(article, comment);
+```
