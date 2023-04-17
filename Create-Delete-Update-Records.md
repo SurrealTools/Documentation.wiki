@@ -4,6 +4,8 @@ Use CREATE person CONTENT syntax. Set syntax has issues($input variable is not a
 Subquery within the array::len function must be enclosed in ()
 
 If you update a field of type string with a non string will remove the field. The solution is to use == this will convert none string to string.
+```sql
+update user:42234jh234 set name==zafar
 
 ### Escaped Characters
 SurrealDb only support \b, \f, \n, \r, \t characters within strings, and allow any other unicode character using the format \u123456 (except for a surrogate code points, U+D800 to U+DFFF which are reserved for use by UTF-18). Any other control character must be escaped. This is so that strings can be output to JSON correctly without issue,
