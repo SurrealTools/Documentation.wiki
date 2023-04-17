@@ -180,7 +180,6 @@ UPDATE
 ;
 ```
 ### Delete Records
-
 ```sql
 -- Deleting a Record directly
 DELETE user:test;
