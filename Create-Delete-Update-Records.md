@@ -48,6 +48,15 @@ LET $myid = (CREATE user SET name = 'Lenny', age = 32);
 -- if we use the $myid variable as a value, then SurrealDB presumes that we want the record id, not the whole document content
 CREATE user SET name = 'Kyle', age = 30, friend = $myid.id;
 ```
+### Create a Record with function
+```sql
+CREATE user CONTENT fuction($after) {
+   let {id, ...obj = arguments[0];
+   obj.record_id = id;
+   obj.created = new Date();
+   return obj;
+}
+```   
 ### Create a record with a record link
 - select just the id field
 - if you want an array then don't use a LIMIT
