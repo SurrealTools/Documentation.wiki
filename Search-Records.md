@@ -285,6 +285,10 @@ SELECT * FROM city FETCH state, state.districts
 SELECT *, state.*, country.* FROM city;
 -- or fetching further in more nested records
 SELECT *, state, state.districts AS districts FROM city;
+-- You can specify a field on an array of objects like so
+SELECT * FROM person FETCH links.*.inner_id;
+-- This can also be re-written by dropping the '*', and will by default go into each item in the array
+SELECT * FROM person FETCH links.inner_id;
 ```
 ### Check if a field exists
 ```sql
