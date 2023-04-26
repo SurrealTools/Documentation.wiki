@@ -66,3 +66,6 @@ pub fn config() -> impl Filter<Extract = impl warp::Reply, Error = warp::Rejecti
     warp::path("static").and(warp::get()).and(warp::fs::dir("static"))
 }
 ```
+Q. Does SurrealDB REST API work over HTTP2?
+
+A. Yes, it does. Note that it likely requires you to use the --web-crt and --web-key command line options (or an equivalent configuration for your web-facing load balancer/reverse proxy) to set a TLS certificate, as TLS ALPN is used to negotiate HTTP/2.
