@@ -239,6 +239,11 @@ LET $login = ( CREATE login SET ts = time::now() );
 RELATE user:1->logged_in->$login;
 SELECT *, ->logged_in->login.ts FROM user:1;
 ```
+**Prevent creating duplicate edges when using the RELATE**
+```sql
+DEFINE INDEX test ON relates COLUMNS in,out UNIQUE
+```
+
 **Question:** The problem is that references will be ever increasing, so think of a transaction that has many different accounts.
 As transactions come in I want to link it to every account.But then I want to find every transaction for an account.
 That could be 100,000s not sure which is the more effecient way to handle
