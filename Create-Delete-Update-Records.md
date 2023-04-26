@@ -87,6 +87,13 @@ The easier initial way of implementing this would be to add an array::remove fun
 ```sql
 UPDATE person:test SET tags = array::remove(tags, 2);
 ```
+```sql
+-- Using an array index (because you know the exact index of the object)
+UPDATE person:jason SET subs[2].rate_limit_15 = 300;
+-- Using an array filter expression (because you might not know the exact index of the object)
+UPDATE person:jason SET subs[WHERE name = 'instagram'].rate_limit_15 = 300;
+
+```
 ### Array Operator
 1. The behaviour of += is going to change so that it operates like a regular push, adding the value to the array.
 2. The behaviour of -= is going to stay the same, so that it only removes the first matching element.
