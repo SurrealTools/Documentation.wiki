@@ -92,6 +92,8 @@ Ids are always represented as strings, but on the nightly version you can query 
 CREATE person:['tobie@surrealdb.com'] SET name = 'Tobie';
 -- Or with an object
 CREATE person:{ email: 'tobie@surrealdb.com' } SET name = 'Tobie';
+create user_colour:['Red', user:other] content {user: user:other};
+create user_colour:['Blue', user:hugh] content {user: user:hugh};
 
 You can then do...
 
@@ -99,6 +101,9 @@ You can then do...
 SELECT id[0] FROM person WHERE name = 'Tobie';
 -- Or with an object, like above
 SELECT id.email FROM person WHERE name = 'Tobie';
+
+select * from user_colour:['Red', NONE]..
+[{ id: user_colour:['Red', user:one], user: user:one }, { id: user_colour:['Red', user:other], user: user:other }]
 ```
 ### Javascript Function in SELECT
 ```sql
