@@ -1,4 +1,5 @@
 ### Data Types
+When storing data, the smallest possible size is always used. So it will never take 8 bytes to store an i8, but will rather use a single byte, regardless of whether we are using i128 or i64 or anything else.
 ```sql
     Any,
 	Array,
