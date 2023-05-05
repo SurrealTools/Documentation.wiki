@@ -3,6 +3,7 @@ When storing data, the smallest possible size is always used. So it will never t
 ```sql
     Any,
 	Array,
+    Set,
 	Bool,
 	Bytes,
 	Datetime,
