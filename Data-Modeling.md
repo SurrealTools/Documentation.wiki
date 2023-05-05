@@ -17,7 +17,7 @@ When storing data, the smallest possible size is always used. So it will never t
 	Record(Vec<Table>),
 	Geometry(Vec<String>),
 ```
-Types are now defined preferably using record<majors>. For example...
+Types are now defined using <type>. For example...
 ```sql
 DEFINE FIELD friend ON user TYPE record<user>
 DEFINE FIELD age ON person TYPE int;
