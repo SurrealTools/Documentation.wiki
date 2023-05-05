@@ -16,6 +16,29 @@ When storing data, the smallest possible size is always used. So it will never t
 	Record(Vec<Table>),
 	Geometry(Vec<String>),
 ```
+Types are now defined preferably using record<majors>. For example...
+```sql
+DEFINE FIELD age ON person TYPE int;
+DEFINE FIELD enabled ON person TYPE bool | int;
+DEFINE FIELD name ON person TYPE string;
+DEFINE FIELD scores ON person TYPE set<float, 5>;
+UPDATE person:test SET age = NONE, enabled = NONE, name = NONE, scored = [1,1,2,2,3,3,4,4,5,5];
+UPDATE person:test SET age = '18', enabled = NONE, name = NONE, scored = [1,1,2,2,3,3,4,4,5,5];
+UPDATE person:test SET age = '18', enabled = true, name = NONE, scored = [1,1,2,2,3,3,4,4,5,5];
+UPDATE person:test SET age = '18', enabled = true, name = 'Tobie Morgan Hitchcock', scores = [1,1,2,2,3,3,4,4,5,5];
+
+and for inline typing...
+
+UPDATE person:test SET age = <int> NONE;
+UPDATE person:test SET age = <int> '18';
+UPDATE person:test SET enabled = <bool | int> NONE;
+UPDATE person:test SET enabled = <bool | int> true;
+UPDATE person:test SET name = <string> 'Tobie Morgan Hitchcock';
+UPDATE person:test SET scores = <set<float>> [1,1,2,2,3,3,4,4,5,5];
+UPDATE person:test SET scores = <array<float>> [1,1,2,2,3,3,4,4,5,5];
+UPDATE person:test SET scores = <set<float, 5>> [1,1,2,2,3,3,4,4,5,5];
+UPDATE person:test SET scores = <array<float, 5>> [1,1,2,2,3,3,4,4,5,5];
+```
 ### SCHEMAFULL mode
 When in SCHEMAFULL mode you need to define EVERY field...
 ```sql
