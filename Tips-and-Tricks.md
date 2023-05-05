@@ -4,6 +4,9 @@ There isn't a way to configure argon2. Currently it is Argon2i, Version13, with 
 ### Cache CORS request
 https://httptoolkit.tech/blog/cache-your-cors/
 
+### Request Header Content-Types
+application/json, application/cbor, and application/pack
+
 ### RocksDB Memory Issue
   
 It could be related to RocksDB compaction or max_open_files. There has also been some talk over on rocksdb that the default options are bad and can lead to OOM https://github.com/facebook/rocksdb/issues/4112
