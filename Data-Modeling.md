@@ -19,7 +19,7 @@ When storing data, the smallest possible size is always used. So it will never t
 ```
 Types are now defined using <type>. For example...
 ```sql
-DEFINE FIELD friend ON user TYPE record<user>
+DEFINE FIELD employees ON TABLE company TYPE array<record<person>>;
 DEFINE FIELD age ON person TYPE int;
 DEFINE FIELD enabled ON person TYPE bool | int;
 DEFINE FIELD name ON person TYPE string;
