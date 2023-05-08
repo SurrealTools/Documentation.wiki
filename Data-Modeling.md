@@ -405,6 +405,14 @@ UPDATE user;
  -- This will copy the contents of the userid field into the username field, and remove the userid field (in schemafull mode).
 UPDATE user SET username = userid;
 ```
+OR
+
+You need to create another field with the new name and value of the original field, and then remove the original field:
+```sql
+DEFINE FIELD new_name ON my_table VALUE old_name;
+REMOVE FIELD old_name ON my_table;
+UPDATE my_table;
+```
 ### Hide a field from Selecting
 ```sql
 DEFINE FIELD id ON TABLE profile PERMISSIONS NONE;
