@@ -9,8 +9,12 @@ update user:42234jh234 set name==zafar
 
 ### Escaped Characters
 SurrealDb only support \b, \f, \n, \r, \t characters within strings, and allow any other unicode character using the format \u123456 (except for a surrogate code points, U+D800 to U+DFFF which are reserved for use by UTF-18). Any other control character must be escaped. This is so that strings can be output to JSON correctly without issue,
-
-
+What do I do if I wanna a sentence like "Don't you dare" he said. in one of my props?
+```sql
+CREATE paragraph SET sentences = ["\"Don't you dare\" he said."]
+OR
+CREATE paragraph SET sentences = ['Don\'t you dare" he said.']
+```
 ### Multiple Statements
 ```sql
 LET $first = 'Tobie';
