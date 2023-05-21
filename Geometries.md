@@ -1,5 +1,5 @@
 ### Geo Fields
-Define geometries in SQL as part of a schema
+Define geometries in SQL as part of a schema. Geometry Points in SurrealDB are specified using longitude and then latitude  (lng, lat) 
 ```sql
 -- Allow any geometry type
 DEFINE FIELD location ON TABLE restaurant TYPE geometry(feature);
