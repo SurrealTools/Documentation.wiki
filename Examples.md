@@ -61,4 +61,21 @@ DEFINE FUNCTION fn::achieve(
     END;
 };
 ```
+### Email Validation
+you could either store the regex in a variable, global param or create a custom function to validate email addresses per that regex:
+```sql
+DEFINE PARAM $email_regex VALUE /^[-!#$%&'*+\/0-9=?A-Z^_a-z`{|}~](\.?[-!#$%&'*+\/0-9=?A-Z^_a-z`{|}~])*@[a-zA-Z0-9](-*\.?[a-zA-Z0-9])*\.[a-zA-Z](-?[a-zA-Z0-9])+$/;
+
+DEFINE FUNCTION fn::is::email($input: string) {
+    RETURN $input = /^[-!#$%&'*+\/0-9=?A-Z^_a-z`{|}~](\.?[-!#$%&'*+\/0-9=?A-Z^_a-z`{|}~])*@[a-zA-Z0-9](-*\.?[a-zA-Z0-9])*\.[a-zA-Z](-?[a-zA-Z0-9])+$/;
+};
+
+RETURN [
+    fn::is::email('not@allowed'),        -- false
+    fn::is::email('i@am.allowed'),       -- true
+
+    'without@function' = $email_regex,   -- false
+    'without@a.function' = $email_regex  -- true
+];
+```
 
