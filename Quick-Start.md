@@ -6,7 +6,7 @@ surreal start --log debug --user root --pass root file:C:/Users/path/to/db
 ### Start Server with FoundationDb
 Download  https://github.com/apple/foundationdb/releases/tag/7.2.9
 ```shell
-urrealdb start fdb://your-foundationdb-address
+surrealdb start fdb://your-foundationdb-address
 ```
 ### StartSurrealDB with SSl/TLS
 
