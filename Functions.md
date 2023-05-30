@@ -16,10 +16,4 @@ If you pass 1 argument, then it returns a NULL value.
 If you pass 2 arguments, then it converts each of them into a .
 When converting null to a it is 0.0.
 
-### Get table info
-```sql
-DEFINE FUNCTION fn::getTableInfo($tb: string) {
-    LET $result = INFO FOR TABLE type::table($tb);
-    RETURN $result;
-};
-```
+
