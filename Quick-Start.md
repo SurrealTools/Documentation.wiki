@@ -10,6 +10,7 @@ Download  https://github.com/apple/foundationdb/releases/tag/7.2.9
 /// An empty string results in using the default cluster file placed
 /// at a system-dependent location defined by FDB.
 /// See https://apple.github.io/foundationdb/administration.html#default-cluster-file for more information on that.
+
 surrealdb start fdb://your-foundationdb-address
 ```
 ### StartSurrealDB with SSl/TLS
