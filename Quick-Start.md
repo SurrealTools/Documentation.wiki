@@ -6,6 +6,10 @@ surreal start --log debug --user root --pass root file:C:/Users/path/to/db
 ### Start Server with FoundationDb
 Download  https://github.com/apple/foundationdb/releases/tag/7.2.9
 ```shell
+/// path must be an empty string or a local file path to a FDB cluster file.
+/// An empty string results in using the default cluster file placed
+/// at a system-dependent location defined by FDB.
+/// See https://apple.github.io/foundationdb/administration.html#default-cluster-file for more information on that.
 surrealdb start fdb://your-foundationdb-address
 ```
 ### StartSurrealDB with SSl/TLS
