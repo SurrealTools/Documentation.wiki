@@ -33,3 +33,26 @@ docker run --rm surrealdb/surrealdb:latest sql --conn http://localhost:8000 --us
 docker run --pull --rm surrealdb/surrealdb:latest help
 ```
 
+### Setting Db Engine
+/// Connect to a database engine
+	///
+	/// ```js
+	/// const db = new Surreal();
+	///
+	/// // Connect to a WebSocket engine
+	/// await db.connect('ws://localhost:8000');
+	///
+	/// // Connect to an HTTP engine
+	/// await db.connect('http://localhost:8000');
+	///
+	/// // Connect to a memory engine
+	/// await db.connect('mem://');
+	///
+	/// // Connect to an IndxDB engine
+	/// await db.connect('indxdb://MyDatabase');
+	///
+	/// // Connect to a strict memory engine
+	/// await db.connect('memory', { strict: true });
+	///
+	/// // Limit number of concurrent connections
+	/// await db.connect('ws://localhost:8000', { capacity: 100000 });
