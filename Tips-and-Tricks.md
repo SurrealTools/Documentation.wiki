@@ -7,6 +7,33 @@ https://httptoolkit.tech/blog/cache-your-cors/
 ### Request Header Content-Types
 application/json, application/cbor, and application/pack
 
+### Backup to firebase storage
+A Cron job setup on firebase that calls the export http endpoint to my fly.io instance and saves it to firebase storage.
+```javascript
+import * as https from 'node:https';
+
+https.get(
+        `[httpsAddressHere]/export',
+        {
+          headers: {
+            Authorization: 'Basic ' + btoa(`root:[yourpassword]`),
+            Accept: 'application/octet-stream',
+            NS: namespace,
+            DB: database
+          }
+        },
+        (res: any) => {
+          res.setEncoding('utf8');
+          let data = '';
+          res.on('data', function (d: any) {
+            data += d;
+          });
+          res.on('end', () => resolve(data));
+        }
+      )
+      .on('error', reject);
+```
+
 ### RocksDB Memory Issue
   
 It could be related to RocksDB compaction or max_open_files. There has also been some talk over on rocksdb that the default options are bad and can lead to OOM https://github.com/facebook/rocksdb/issues/4112
