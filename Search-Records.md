@@ -20,6 +20,11 @@ To select a subset of fields using dot notation (or any notation) from related r
 ```sql
 SELECT  name, (SELECT id, name FROM $parent.friends) AS friends FROM person;
 ```
+### = Operator
+The = operator works sort of like the == operator in JS and the == operator in surreal works like the === in JS i.e. it does exact comparisons. 
+```sql
+SELECT * FROM test WHERE active == false; // returns all records with active = false
+```
 ### Exclude a field
 ```sql
 SELECT *, NONE AS field FROM posts
