@@ -33,6 +33,36 @@ SELECT *, NONE AS field FROM posts
 ```sql
 SELECT VALUE name FROM user
 ```
+### Combining nested field values into a unique array
+```javascript
+-- Person table
+[
+    {
+        email: 'jan@test3.co.za',
+        firstname: 'Jan',
+        id: person:0b3b952c565155fcb0ae9acfedf99315,
+        lastname: 'Morkel',
+        program: [
+            'flights',
+            'apps'
+        ]
+    },
+    {
+        email: 'sam@test3.co.za',
+        firstname: 'Sam',
+        id: person:8bc35665018b595b95bd9b2e909ed651,
+        lastname: 'pedlar',
+        program: [
+            'entertainment',
+            'flights'
+        ]
+    }
+]
+```
+```sql
+SELECT array::group(program) FROM person GROUP ALL
+```
+
 ### Sub-Queries
 * Select more than 1 field!
 * Ensure you alias the `age > 18` to a field name!
