@@ -25,6 +25,10 @@ The = operator works sort of like the == operator in JS and the == operator in s
 ```sql
 SELECT * FROM test WHERE active == false; // returns all records with active = false
 ```
+### Casting NULL value
+```
+SELECT <option<datetime>> date FROM appointments;
+```
 ### Exclude a field
 ```sql
 SELECT *, NONE AS field FROM posts
