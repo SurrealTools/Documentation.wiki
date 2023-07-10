@@ -29,6 +29,26 @@ SELECT * FROM test WHERE active == false; // returns all records with active = f
 ```sql
 SELECT <option<datetime>> date FROM appointments;
 ```
+### Path based querying
+```sql
+-- An array filter, followed by an array index operation
+SELECT tags[WHERE value CONTAINS 'gmail'][0] FROM user;
+
+-- Selecting an object value or array index using a string as a key
+SELECT language['en-gb'] AS content FROM documentation;
+-- Updating an object value or array index using a string as a key
+UPDATE documentation:test SET language['en-gb'] = 'my english text';
+
+LET $lang = 'en-gb';
+-- Selecting an object value or array index using a parameter as a key
+SELECT language[$lang] AS content FROM documentation;
+-- Updating an object value or array index using a parameter as a key
+UPDATE documentation:test SET language[$lang] = 'my english text';
+
+-- Selecting an object or array index value using the value of another document field as a key
+UPDATE documentation:test SET primarylang = 'en-gb';
+SELECT language[primarylang] AS content FROM documentation;
+```
 ### Exclude a field
 ```sql
 SELECT *, NONE AS field FROM posts
