@@ -56,3 +56,6 @@ docker run --pull --rm surrealdb/surrealdb:latest help
 	///
 	/// // Limit number of concurrent connections
 	/// await db.connect('ws://localhost:8000', { capacity: 100000 });
+
+
+enable one of the file storage features (kv-rocksdb, kv-speedb [nightly]) and use them instead of ws address with a local path (ie. rocksdb://some-folder/locally)
