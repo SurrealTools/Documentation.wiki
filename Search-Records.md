@@ -29,6 +29,10 @@ SELECT * FROM test WHERE active == false; // returns all records with active = f
 ```sql
 SELECT <option<datetime>> date FROM appointments;
 ```
+### Select Nested Object Based on a Condition
+```sql
+SELECT address.active = true FROM person;
+```
 ### Path based querying
 ```sql
 -- An array filter, followed by an array index operation
