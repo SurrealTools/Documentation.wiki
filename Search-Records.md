@@ -29,6 +29,11 @@ SELECT * FROM test WHERE active == false; // returns all records with active = f
 ```sql
 SELECT <option<datetime>> date FROM appointments;
 ```
+### Ensure value is always an array
+```sql
+to ensure that "sessions" is always an array, no matter the existance of any sessions:
+SELECT ->attends[where status = "confirmed"]->session ?? [] as sessions FROM $client;
+```
 ### Select Nested Object Based on a Condition
 ```sql
 SELECT address.active = true FROM person;
