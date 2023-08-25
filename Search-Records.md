@@ -29,6 +29,11 @@ SELECT * FROM test WHERE active == false; // returns all records with active = f
 ```sql
 SELECT <option<datetime>> date FROM appointments;
 ```
+Cursor based pagination
+```sql
+# That will only use a single extra read, which will have negligible impact on performance!
+SELECT * FROM users:983fjka98434.. LIMIT 10 START 1;
+```
 ### Ensure value is always an array
 ```sql
 to ensure that "sessions" is always an array, no matter the existance of any sessions:
