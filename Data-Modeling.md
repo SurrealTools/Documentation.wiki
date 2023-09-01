@@ -442,6 +442,31 @@ UPDATE test SET bar = NONE; -- You have to specifically delete the field, becaus
 ```sql
 DEFINE FIELD user ON test TYPE record(user) VALUE $session.sd;
 ```
+### DEFAULT and VALUE clause
+VALUE clause only
+```sql
+-- Set only the VALUE clause
+DEFINE FIELD timestamp ON TABLE person TYPE datetime VALUE time::now();
+CREATE person;
+```
+This example fails. When the type of the field is checked, then the query fails. This is because there is no value set for the timestamp field, and yet the field is set to datetime so it requires a value. In this scenario, because the VALUE clause can be different each time it is run (because it's a dynamic function), then it can't be used automatically for the DEFAULT clause.
+
+DEFAULT clause only
+```sql
+-- Set only the DEFAULT clause
+DEFINE FIELD timestamp ON TABLE person TYPE datetime DEFAULT time::now();
+CREATE person;
+```
+This example succeeds. The field is set initially to the current time. If a datetime is specified when the record is created, it will be used, otherwise the DEFAULT clause is used.
+
+DEFAULT and VALUE clauses together
+```sql
+-- Set both the DEFAULT and VALUE clauses
+DEFINE FIELD timestamp ON TABLE person TYPE datetime DEFAULT time::now() VALUE time::now();
+CREATE person;
+```
+This final example succeeds. Basically the initial field value is being set to the current time using the DEFAULT clause, and then it is being set again in the VALUE clause. Then for every subsequent record update, the field value will be set to the current time.
+
 ### Q And A
 **Question:** what's the recommended way to design facebook/reddit style comments in surreal?
   
