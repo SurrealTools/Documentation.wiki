@@ -65,7 +65,7 @@ In ubuntu you could try to create a systemd init script like follows:
 sudo touch /lib/systemd/system/surrealdb.service
 
 then edit that file as root:
-``
+```
 [Unit]
 Description=SurrealDB
 After=network.target
