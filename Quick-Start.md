@@ -59,3 +59,31 @@ docker run --pull --rm surrealdb/surrealdb:latest help
 
 
 enable one of the file storage features (kv-rocksdb, kv-speedb [nightly]) and use them instead of ws address with a local path (ie. rocksdb://some-folder/locally)
+
+### Start as a Service
+In ubuntu you could try to create a systemd init script like follows:
+sudo touch /lib/systemd/system/surrealdb.service
+
+then edit that file as root:
+``shell
+[Unit]
+Description=SurrealDB
+After=network.target
+
+[Service]
+Type=notify
+ExecStart=/path/to/surrealdb
+TimeoutStartSec=3600
+KillMode=mixed
+Restart=always
+RestartSec=10
+WorkingDirectory=/path/to/
+User=surreal
+Group=surreal
+LimitNOFILE=49152
+
+[Install]
+WantedBy=multi-user.target
+```
+note to change /path/to and the User and Group of initializing user
+note that this is just a very barebones service descriptor for a systemd script - you might want to ExecStart a script that pulls in your env setups etc - it's not usable as itself, as the binary needs options etc
