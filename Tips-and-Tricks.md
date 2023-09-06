@@ -96,7 +96,7 @@ pub fn config() -> impl Filter<Extract = impl warp::Reply, Error = warp::Rejecti
     warp::path("static").and(warp::get()).and(warp::fs::dir("static"))
 }
 ```
-### Check somehow whether a record is from a specific table
+### Check whether a record is from a specific table
 ```sql
 meta::tb($value) == 'table_name'
 ```
