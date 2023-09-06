@@ -16,7 +16,7 @@ If you pass 1 argument, then it returns a NULL value.
 If you pass 2 arguments, then it converts each of them into a .
 When converting null to a it is 0.0.
 
-Check if the record Id points to a record in the database that exists
+### Check if the record Id points to a record in the database that exists
 ```sql
  !!person:john.id
 ```
