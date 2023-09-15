@@ -27,5 +27,6 @@ define field friends on user type user set<user> or array<user> and not set<reco
 ```
 surreal start -b 0.0.0.0:8000 --client-ip X-Real-IP --auth -l trace --allow-all=true file:db.db
 ```
+* Delete old log files on shutdown
 
 
