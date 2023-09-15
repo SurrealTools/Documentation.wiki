@@ -23,7 +23,7 @@ DEFINE LINKS BETWEEN
 ```sql
 define field friends on user type user set<user> or array<user> and not set<recod<user>> 
 ```
-* Some of the flags require input =true|false, and some do not
+* Some of the flags require input =true|false, and some do not. startup option to be in a config file
 ```
 surreal start -b 0.0.0.0:8000 --client-ip X-Real-IP --auth -l trace --allow-all=true file:db.db
 ```
