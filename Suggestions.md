@@ -4,13 +4,9 @@
 
 - Info for table user //Returing ok for non-existing table.
 
-### Params For /SQL endpoint
-There is not currently a way to send params to the sql endpoint. Most of the client libraries use the WebSockets. The /sql endpoint is designed more for sending single queries and testing. 
-
 ### Missing Features
 
 * Start <recordID> or After <recordID> clause for cursor based pagination.
-* For loop.
 * Cancel transaction in IF.
 * Link statement for automatically updating removing linked records.
 ```sql
@@ -20,7 +16,6 @@ DEFINE LINKS BETWEEN
   emails ON user (REJECT UPDATE, REJECT DELETE)
 ;
 ```
-* Prostgres like Comment command.
 * <SET> data type for records links.
 * Sore table record count in table meta data
 * EXPORT CLI command must export record fields with default values. UPDATE "table" must not be required.
