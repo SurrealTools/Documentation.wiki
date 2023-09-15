@@ -16,8 +16,16 @@ DEFINE LINKS BETWEEN
   emails ON user (REJECT UPDATE, REJECT DELETE)
 ;
 ```
-* <SET> data type for records links.
 * Sore table record count in table meta data
 * EXPORT CLI command must export record fields with default values. UPDATE "table" must not be required.
-TWO INFO FOR TABLE statements and Two select statements in same query.
+* TWO INFO FOR TABLE statements and Two select statements in same query.
+* Table should be considered as type
+```sql
+define field friends on user type user set<user> or array<user> and not set<recod<user>> 
+```
+* Some of the flags require input =true|false, and some do not
+```
+surreal start -b 0.0.0.0:8000 --client-ip X-Real-IP --auth -l trace --allow-all=true file:db.db
+```
+
 
