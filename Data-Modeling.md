@@ -272,9 +272,23 @@ DEFINE FIELD slug ON TABLE feature TYPE string
     END
 ;
 ```
-### Add null in the response in case there is an empty option
-use DEFINE FIELD nickname ON TABLE person TYPE string | null DEFAULT null; instead of option<string>
-
+### null as a specific field type
+Specify precisely whether we want to allow null values on a field
+```sql
+EFINE TABLE person SCHEMAFULL;
+DEFINE FIELD name ON TABLE person TYPE option<string | null>;
+UPDATE person:test SET name = "Tobie"; -- This works
+UPDATE person:test SET name = NULL; -- This works
+UPDATE person:test SET name = NONE; -- This works
+```
+Alternatively, if we wanted to ensure that the field is always present, but is allowed to be a string or a null value, then we could do:
+```sql
+DEFINE TABLE person SCHEMAFULL;
+DEFINE FIELD name ON TABLE person TYPE string | null;
+UPDATE person:test SET name = "Tobie"; -- This works
+UPDATE person:test SET name = NULL; -- This works
+UPDATE person:test SET name = NONE; -- This fails
+```
 ### Required Field
 NULL is a specific value which is empty, but which is set.
 NONE is a value which does not exist. It effectively removes a field (or checks if a field is not set).
