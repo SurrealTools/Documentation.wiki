@@ -272,6 +272,9 @@ DEFINE FIELD slug ON TABLE feature TYPE string
     END
 ;
 ```
+### Add null in the response in case there is an empty option
+use DEFINE FIELD nickname ON TABLE person TYPE string | null DEFAULT null; instead of option<string>
+
 ### Required Field
 NULL is a specific value which is empty, but which is set.
 NONE is a value which does not exist. It effectively removes a field (or checks if a field is not set).
