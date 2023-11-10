@@ -61,3 +61,15 @@ DEFINE FUNCTION fn::achieve(
     END;
 };
 ```
+
+```sql
+DEFINE FUNCTION fn::count_and_paged($table: string, $start: number, $limit: number) {
+    LET $table = type::table($table);
+    {
+        total: (SELECT count() FROM ONLY $table GROUP ALL).count,
+        paged: SELECT * FROM $table START $start LIMIT $limit,
+    }
+};
+
+fn::count_and_paged('user', 0, 5);
+```
