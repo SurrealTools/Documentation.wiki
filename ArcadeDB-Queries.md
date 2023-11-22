@@ -2,3 +2,22 @@
 ```sql
 SELECT FROM Scientist WHERE @this.values().asString() ILIKE '%Physics%'
 ```
+### Geo query
+Point, Rectangles, Circles, LineStrings and Polygons are already in the codebase https://github.com/ArcadeData/arcadedb/pull/797. There are also a couple of functions: isWithin() and intersectsWith(). Example:  
+```sql
+select polygon( [ [10,10], [20,10], [20,20], [10,20], [10,10] ] ).intersectsWith( rectangle(10,10,20,20) ) as intersectsWith 
+```
+You can also build polygons with points:  
+```sql
+select polygon( [ point(10,10), point(20,10), point(20,20), point(10,20), point(10,10) ] ) as polygon 
+```
+To filter all the coordinates (as points - x/y pairs) from the type geopoints you can se the LET to define the area and then use isWithin() in the WHERE condition. Example:  
+```sql
+select from geopoints  
+let area = polygon( [ point(10,10), point(20,10), point(20,20), point(10,20), point(10,10) ] ) 
+where coordinates.isWithin(.$area ) 
+```
+### Expand a property 
+```sql
+SELECT *, Author:{*} AS Author FROM Book 
+```
