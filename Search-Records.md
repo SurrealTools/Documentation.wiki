@@ -237,6 +237,8 @@ SELECT "a: " + (a || "nothing") FROM thing
 FETCH replaces any Record ID at the specified path, with the full contents of that Record ID. If you want to select only parts of that record id, then you can do that with...
 ```sql
 SELECT *, crew.id, crew.name, crew.certifications.*.name FROM ships FETCH crew, crew.certifications;
+// Without fetch
+SELECT friends.*.* from users
 ```
 FETCH is not required if you are specifying the path.name field to retrieve...
 ```sql
