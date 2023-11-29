@@ -1,3 +1,11 @@
+### Make an assertion that a field points to an existing record
+```sql
+DEFINE TABLE permission_set SCHEMAFULL;
+DEFINE FIELD permissions ON permission_set TYPE array<record>;
+DEFINE FIELD permissions.* ON permission_set TYPE record<permission> ASSERT !type::is::none($input.id);
+OR
+DEFINE FIELD permissions.* ON permission_set TYPE record<permission> ASSERT $value = (SELECT id FROM $input)[0]['id'];
+```
 ### DEFINE FIELD (New Syntax)
 ```sql
 ---Old Systax
