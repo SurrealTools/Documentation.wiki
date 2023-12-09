@@ -2,6 +2,7 @@
 The combination of types and buckets is very powerful and has a number of use cases. In most case, you can work with types and you will be fine. But if you are able to split your database into multiple buckets, you could address a specific bucket based instead of the entire type. By wisely using the buckets to divide your database in a way that help you with the retrieval means zero or less use of indexes. Indexes slow down insertion and take space on disk and RAM. In most cases you need indexes to speed up your queries, but in some use cases you could totally or partially avoid using indexes and still having good performance on queries.
 
 **One bucket per period**
+
 Consider an example where you create a type Invoice, with one bucket per year. Invoice_2015 and Invoice_2016. You can query all invoices using the type as a target with the [SELECT](https://docs.arcadedb.com/#SQL-Select) statement.
 ```sql
 SELECT FROM Invoice
@@ -41,6 +42,7 @@ SELECT *, Author:{*} AS Author FROM Book
 ```
 ## Features
 Permissions for buckets
+
 Set type
 
 ## Questions
