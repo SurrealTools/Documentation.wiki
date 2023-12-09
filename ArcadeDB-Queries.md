@@ -21,6 +21,9 @@ where coordinates.isWithin(.$area )
 ```sql
 SELECT *, Author:{*} AS Author FROM Book 
 ```
+## Features
+Permissions for buckets
+Set type
 
 ## Questions
 Q. Best Bucket Selection Strategy?
@@ -31,4 +34,7 @@ Q. How to make sure that records are not stored in a specialized bucket like ord
 Q. What is @version?
 
 Q. How we can write sql script in javascript?
+
+Q. When to use Document and Vertex
+
 
