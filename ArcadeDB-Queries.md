@@ -3,18 +3,20 @@ The combination of types and buckets is very powerful and has a number of use ca
 
 **One bucket per period**
 Consider an example where you create a type Invoice, with one bucket per year. Invoice_2015 and Invoice_2016. You can query all invoices using the type as a target with the [SELECT](https://docs.arcadedb.com/#SQL-Select) statement.
-
-arcadeDB> SELECT FROM Invoice
+```sql
+SELECT FROM Invoice
+```
 In addition to this, you can filter the result set by the year. The type Invoice includes a year field, you can filter it through the [WHERE](https://docs.arcadedb.com/#Filtering) clause.
-
-arcadeDB> SELECT FROM Invoice WHERE year = 2016
+```sql
+SELECT FROM Invoice WHERE year = 2016
+```
 You can also query specific records from a single bucket. By splitting the type Invoice across multiple buckets, (that is, one per year in our example), you can optimize the query by narrowing the potential result set.
-
-arcadeDB> SELECT FROM BUCKET:Invoice_2016
+```sql
+SELECT FROM BUCKET:Invoice_2016
+```
 By using the explicit bucket instead of the logical type, this query runs significantly faster, because ArcadeDB can narrow the search to the targeted bucket. No index is needed on the year, because all the invoices for year 2016 will be stored in the bucket Invoice_2016 by the application.
 
-
-
+### Search in all fields
 ```sql
 SELECT FROM Scientist WHERE @this.values().asString() ILIKE '%Physics%'
 ```
