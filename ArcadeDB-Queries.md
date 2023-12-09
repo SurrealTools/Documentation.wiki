@@ -56,6 +56,7 @@ ALTER TYPE Brand BucketSelectionStrategy 'partitioned(name)'
 Q. How to make sure that records are not stored in a specialized bucket like order-Aug-2023 when using partitioned strategy?
 
 Q. What is @version?
+
 A. Records are stored in pages. Each page has its own version number, which increments on each update. At creation the page version is zero. In optimistic transactions, ArcadeDB checks the version in order to avoid conflicts at commit time.
 
 Q. How we can write sql script in javascript?
