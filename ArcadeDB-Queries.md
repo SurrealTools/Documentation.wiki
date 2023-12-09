@@ -28,5 +28,7 @@ A. partitioned
 
 Q. How to make sure that records are not stored in a specialized bucket like order-Aug-2023 when using partitioned strategy?
 
-@. What is @version?
+Q. What is @version?
+
+Q. How we can write sql script in javascript?
 
