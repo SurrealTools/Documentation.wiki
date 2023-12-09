@@ -41,9 +41,9 @@ where coordinates.isWithin(.$area )
 SELECT *, Author:{*} AS Author FROM Book 
 ```
 ## Features
-Permissions for buckets
-
-Set type
+* Permissions for buckets
+* Set type
+* Create user and permissions groups with SQL
 
 ## Questions
 Q. Best Bucket Selection Strategy?
