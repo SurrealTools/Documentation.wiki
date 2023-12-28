@@ -1,3 +1,8 @@
+The ArcadeDB ruby interface works partially as an orm. I was very surprised, that returning just the RID in the primary query and subsequently loading the data using select from @rid was much faster (10-30x)  then returning the hole data as response of the primary query. That demonstrated, how efficient parallel querying in ArcadeDB is. But avoiding the transmission of Lists and Maps is even faster using only the primary query.  The embedded Content is limited to 150 document-records with 5 numerical properties and a date-field, but usually smaller then 100 records.  I guess  the performance-degration is mainly due to latency of the http-json-api. The feature to embed documents keeps the database clean. I love its simplicity and am happy to get a fast response now, that scales, too.
+
+
+
+
 ### Types vs. Buckets in Queries
 The combination of types and buckets is very powerful and has a number of use cases. In most case, you can work with types and you will be fine. But if you are able to split your database into multiple buckets, you could address a specific bucket based instead of the entire type. By wisely using the buckets to divide your database in a way that help you with the retrieval means zero or less use of indexes. Indexes slow down insertion and take space on disk and RAM. In most cases you need indexes to speed up your queries, but in some use cases you could totally or partially avoid using indexes and still having good performance on queries.
 
