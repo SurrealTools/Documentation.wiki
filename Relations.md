@@ -143,6 +143,10 @@ LET $from = type::thing($baseTbl, $baseId);
 LET $with = type::thing($otherTbl, $otherId);
 RELATE $from->relation->$with;
 ```
+### Get all relationships
+```sql
+SELECT ->?->? AS relationships FROM person; 
+```
 ### Add a graph edge between specific users and developers
 ```sql
 LET $from = (SELECT users FROM company:surrealdb);
