@@ -1,3 +1,8 @@
+SurrealKv is append only so what If we need to remove data for compliance (with laws such as GDPR or PIPEDA)?
+
+There is compaction which is being implemented on the append only log, which is similar to how it works in LSM engines. The deletes are written as tombstones in the log, and periodic compaction will delete these tombstones to be compliant
+
+
 ### Configure argon2
 There isn't a way to configure argon2. Currently it is Argon2i, Version13, with a 4096 memory cost, and a 3 time cost.
 
