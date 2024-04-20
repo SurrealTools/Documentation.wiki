@@ -417,6 +417,10 @@ RETURN {
 };
 ```
 ### Q and A
+**Question** How do you get items for today i.e i want to get products created on 20-04-2024 which is today?
+```sql
+time::round(created_at, 1d) = time::round(time::now(), 1d)
+```
 **Question:** How can I see how many cars does the person have without adding a vehicleType to Car and Bike tables? is something like this possible? select vehicle from person where (type vehicle == car) ??
   
 **Answer:** we could improve this so you can detect the record type, but in the meantime ...
