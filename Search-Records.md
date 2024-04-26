@@ -1,3 +1,8 @@
+I always forget that this SurrealQL magic exists: 
+```sqk
+WHERE [first, last, birthday] = [$first, $last, $birthday];
+```
+
 The whole query language is designed to operate around embedded fields, and nested documents...
 ```sql
 -- objects
