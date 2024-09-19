@@ -1,4 +1,12 @@
 ```sql
+DEFINE FIELD num ON TABLE data TYPE int ASSERT $value IN 1..=256;
+```
+
+
+
+
+
+```sql
 LET $item = RETURN (SELECT * FROM array::flatten($user.cart) WHERE product == $product_id);
 UPDATE $user SET cart += {
     LET $item = IF not($item) THEN
