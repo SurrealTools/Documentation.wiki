@@ -1,3 +1,8 @@
+### Rename a field from linked record
+```sql
+Select country_id.{id, countryName: name}
+```
+### Assert Value within range
 ```sql
 DEFINE FIELD num ON TABLE data TYPE int ASSERT $value IN 1..=256;
 ```
