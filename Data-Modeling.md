@@ -1,3 +1,9 @@
+### Rename a table
+```sql
+INSERT INTO type::table($new) (SELECT *, meta::id(id) AS id FROM type::table($old));
+REMOVE TABLE type::table($old);
+```
+
 ### Make an assertion that a field points to an existing record
 ```sql
 DEFINE TABLE permission_set SCHEMAFULL;
