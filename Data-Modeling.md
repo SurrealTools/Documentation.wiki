@@ -213,6 +213,7 @@ SELECT friends.*.who.name FROM person:tobie;
 SELECT friends[WHERE relation = 'brother'].who.name FROM person:tobie;
 ```
 ### Enums
+Note: There is no native enum type, but from v2.0.0 onwards you can use literal types via TYPE "user" | "admin" to achieve a similar behavior 
 ```sql
 DEFINE FIELD mood ON TABLE person TYPE string ASSERT $value IN ['sad', 'ok', 'happy'];
 or if you want mutliple different potential types on a field...!?
