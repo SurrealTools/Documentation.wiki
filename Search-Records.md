@@ -1,3 +1,9 @@
+### Get data from array
+* array.* to get all fields, 
+* array.{foo, bar} to get foo, bar
+* array.id to get the id
+* array.nested.thing
+
 I always forget that this SurrealQL magic exists: 
 ```sqk
 WHERE [first, last, birthday] = [$first, $last, $birthday];
