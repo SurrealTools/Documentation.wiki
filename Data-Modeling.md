@@ -1,3 +1,6 @@
+### Invalid column name in permission condition returns all data
+https://github.com/surrealdb/surrealdb/issues/2757
+
 ### Object based Id with types
 ```sql
 DEFINE FIELD id ON something TYPE {location: string, date: datetime};
