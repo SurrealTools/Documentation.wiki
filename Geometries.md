@@ -1,3 +1,22 @@
+### Calculate sum of distance between multiple points (tracking distances covered by person during a walk.)
+```sql
+DEFINE FUNCTION fn::sumDistancesOfAllWaypoints($waypoints: array<point>) -> number {
+  RETURN math::sum($waypoints.windows(2).map(|$p| geo::distance($p[0], $p[1])))
+};
+
+-- Then you can do
+LET $waypoints = [
+	(-0.03921743611083, 51.88106875736589), -- London
+	(30.48112752349519, 50.68377089794912), -- Kyiv
+	(23.66174524001544, 42.94500782833793), -- Sofia
+	(1.92481534361859, 41.69698118125476) -- Barcelona
+];
+
+SELECT fn::sumDistancesOfAllWaypoints($waypoints);
+```
+
+
+
 ### Geo Fields
 Define geometries in SQL as part of a schema. Geometry Points in SurrealDB are specified using longitude and then latitude  (lng, lat) 
 ```sql
