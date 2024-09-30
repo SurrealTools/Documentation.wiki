@@ -1,3 +1,7 @@
+### Object based Id with types
+```sql
+DEFINE FIELD id ON something TYPE {location: string, date: datetime};
+```
 ### Rename a table
 ```sql
 INSERT INTO type::table($new) (SELECT *, meta::id(id) AS id FROM type::table($old));
