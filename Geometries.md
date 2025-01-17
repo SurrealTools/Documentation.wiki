@@ -1,3 +1,33 @@
+**a quick example of storing a bunch of gps coordinates and then querying to find out which you're closest to if, and only if, you're within a certain distance of any of them? "you're closest to" is, of course, a gps derived coordinate that I would have to pass into the query.**
+
+```sql
+LET $points = [(60.0, 50.0), (10.0, -50.0), (49.0, 49.0), (49.5, 49.5)];
+
+$points
+    .map(|$point| [$point, (50.0, 50.0)])
+    .filter(|$points| geo::distance($points[0], $points[1]) < 500000)
+    .map(|$points| {
+        from: $points[1],
+        to: $points[0],
+        distance: geo::distance($points[0], $points[1])
+}).sort();
+
+Otherwise I think you'd have to do something like this to use an ORDER BY clause:
+
+LET $points = [(60.0, 50.0), (10.0, -50.0), (49.0, 49.0), (49.5, 49.5)];
+
+SELECT * FROM ($points
+    .map(|$point| [$point, (50.0, 50.0)])
+    .filter(|$points| geo::distance($points[0], $points[1]) < 500000)
+    .map(|$points| {
+        from: $points[1],
+        to: $points[0],
+        zdistance: geo::distance($points[0], $points[1])
+})) ORDER BY zdistance;
+```
+
+
+
 ### Calculate sum of distance between multiple points (tracking distances covered by person during a walk.)
 ```sql
 DEFINE FUNCTION fn::sumDistancesOfAllWaypoints($waypoints: array<point>) -> number {
